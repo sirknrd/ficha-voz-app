@@ -1,0 +1,1433 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0f3d3e">
+<title>Ficha Clínica · Evaluación de la Voz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#13201f;
+  --paper:#f4f1e9;
+  --paper-2:#ece7da;
+  --card:#ffffff;
+  --teal:#0f3d3e;
+  --teal-2:#1c5d5b;
+  --teal-soft:#e3efe9;
+  --rust:#a8472a;
+  --rust-soft:#f4e3da;
+  --gold:#c08a2d;
+  --line:#d7d0bf;
+  --line-2:#c4bca8;
+  --muted:#6b7572;
+  --ok:#2f6e4e;
+  --ok-bg:#e3f0e6;
+  --warn:#9a5a16;
+  --warn-bg:#f8ecd8;
+  --bad:#a8472a;
+  --bad-bg:#f6e2da;
+  --shadow:0 1px 2px rgba(19,32,31,.06), 0 8px 30px -12px rgba(19,32,31,.18);
+  --radius:14px;
+  --sans:'Public Sans',-apple-system,BlinkMacSystemFont,sans-serif;
+  --serif:'Newsreader',Georgia,serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:var(--sans);
+  color:var(--ink);
+  background:var(--paper);
+  background-image:
+    radial-gradient(circle at 12% -5%, rgba(28,93,91,.10), transparent 45%),
+    radial-gradient(circle at 95% 0%, rgba(168,71,42,.07), transparent 40%);
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  font-size:15px;
+}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.15;margin:0}
+button{font-family:var(--sans);cursor:pointer}
+input,select,textarea{font-family:var(--sans);font-size:14px;color:var(--ink)}
+a{color:var(--teal-2)}
+
+/* ---------- LOGIN ---------- */
+#login{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;
+}
+.login-card{
+  max-width:430px;width:100%;background:var(--card);border:1px solid var(--line);
+  border-radius:20px;padding:38px 34px;box-shadow:var(--shadow);position:relative;overflow:hidden;
+}
+.login-card::before{
+  content:"";position:absolute;inset:0 0 auto 0;height:6px;
+  background:linear-gradient(90deg,var(--teal),var(--teal-2) 55%,var(--gold));
+}
+.brand-row{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.brand-mark{
+  width:46px;height:46px;border-radius:13px;background:var(--teal);color:#fff;
+  display:grid;place-items:center;font-family:var(--serif);font-size:24px;flex:none;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);
+}
+.brand-row .sub{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.brand-row h1{font-size:21px}
+.login-card h2{font-size:27px;margin:6px 0 8px;letter-spacing:-.01em}
+.login-card p.lead{color:var(--muted);font-size:13.5px;margin:0 0 22px}
+label.fld{display:block;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--teal-2);margin:0 0 6px}
+.txt{
+  width:100%;padding:12px 14px;border:1px solid var(--line-2);border-radius:11px;background:#fff;
+  font-size:15px;transition:border-color .15s, box-shadow .15s;
+}
+.txt:focus{outline:none;border-color:var(--teal-2);box-shadow:0 0 0 3px rgba(28,93,91,.14)}
+.note{font-size:12px;color:var(--muted);background:var(--paper-2);border:1px solid var(--line);
+  border-radius:11px;padding:11px 13px;margin:16px 0 20px;line-height:1.45}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border:1px solid transparent;border-radius:11px;padding:11px 18px;font-size:14px;font-weight:600;
+  background:var(--teal);color:#fff;transition:transform .08s, background .15s, box-shadow .15s;
+}
+.btn:hover{background:var(--teal-2)}
+.btn:active{transform:translateY(1px)}
+.btn.block{width:100%}
+.btn.ghost{background:#fff;color:var(--teal);border-color:var(--line-2)}
+.btn.ghost:hover{background:var(--teal-soft)}
+.btn.rust{background:var(--rust)}
+.btn.rust:hover{background:#8d3a22}
+.btn.sm{padding:8px 13px;font-size:13px;border-radius:9px}
+.btn.tiny{padding:5px 9px;font-size:12px;border-radius:8px}
+.hidden{display:none !important}
+.authmsg{font-size:12.5px;margin:10px 0 4px;min-height:16px;font-weight:600}
+.authmsg.err{color:var(--bad)}
+.authmsg.ok{color:var(--ok)}
+.login-card .btn.block{margin-top:8px}
+.prolink{display:block;text-align:center;margin:16px 0 0;font-size:13px;font-weight:600;color:var(--gold);text-decoration:none;background:#fbf3df;border:1px solid #ecd8a6;border-radius:11px;padding:11px 13px}
+.prolink:hover{background:#f6ebcf}
+
+/* ---------- APP SHELL ---------- */
+#app{min-height:100vh}
+.topbar{
+  position:sticky;top:0;z-index:40;background:rgba(244,241,233,.86);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.topbar .brand-mark{width:38px;height:38px;font-size:20px;border-radius:11px}
+.topbar .ttl{font-family:var(--serif);font-size:18px;line-height:1.1}
+.topbar .ttl small{display:block;font-family:var(--sans);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.topbar .spacer{flex:1}
+.who{font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:7px}
+.who b{color:var(--ink);font-weight:600}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap}
+
+.layout{max-width:1180px;margin:0 auto;padding:22px 20px 70px;display:grid;grid-template-columns:248px 1fr;gap:24px;align-items:start}
+@media(max-width:860px){.layout{grid-template-columns:1fr;gap:16px}}
+
+/* sidebar */
+.side{position:sticky;top:78px}
+@media(max-width:860px){.side{position:static}}
+.side-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.side-head{padding:13px 15px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+.side-head h3{font-size:15px}
+.side-head .cnt{font-size:11px;color:var(--muted);background:var(--paper-2);border-radius:20px;padding:2px 9px}
+.ficha-list{list-style:none;margin:0;padding:6px;max-height:48vh;overflow:auto}
+.ficha-list li{margin:2px 0}
+.ficha-item{width:100%;text-align:left;background:transparent;border:1px solid transparent;border-radius:9px;padding:9px 11px;display:block;transition:background .12s}
+.ficha-item:hover{background:var(--paper-2)}
+.ficha-item.active{background:var(--teal-soft);border-color:#bcd9cf}
+.ficha-item .nm{font-weight:600;font-size:13.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ficha-item .mt{font-size:11px;color:var(--muted)}
+.side-empty{padding:18px 15px;color:var(--muted);font-size:12.5px;text-align:center}
+.nav{list-style:none;margin:0;padding:6px}
+.nav a{display:block;padding:7px 11px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:13px;font-weight:500}
+.nav a:hover{background:var(--paper-2)}
+.nav a .ix{color:var(--gold);font-family:var(--serif);font-size:13px;margin-right:7px}
+
+/* main / form */
+.main{min-width:0}
+.formwrap{display:flex;flex-direction:column;gap:18px}
+.section{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;scroll-margin-top:80px}
+.sec-head{display:flex;align-items:center;gap:12px;padding:15px 20px;border-bottom:1px solid var(--line);cursor:pointer;user-select:none;background:linear-gradient(180deg,#fff, #fbf9f3)}
+.sec-head .num{font-family:var(--serif);font-size:15px;color:#fff;background:var(--teal);width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:none}
+.sec-head h2{font-size:18px;letter-spacing:-.01em}
+.sec-head .chev{margin-left:auto;color:var(--muted);transition:transform .2s;font-size:13px}
+.section.collapsed .chev{transform:rotate(-90deg)}
+.section.collapsed .sec-body{display:none}
+.sec-body{padding:20px}
+
+.grid{display:grid;gap:14px 18px}
+.g2{grid-template-columns:1fr 1fr}
+.g3{grid-template-columns:1fr 1fr 1fr}
+.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:640px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-size:11.5px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;color:var(--teal-2)}
+.field .txt{font-size:14px;padding:9px 12px;border-radius:9px}
+textarea.txt{resize:vertical;min-height:62px;line-height:1.45}
+.subhead{font-family:var(--serif);font-size:16px;color:var(--teal);margin:18px 0 4px;padding-bottom:5px;border-bottom:1px dashed var(--line-2)}
+.subhead:first-child{margin-top:0}
+.help{font-size:12px;color:var(--muted);margin:-2px 0 8px}
+
+/* checkbox / radio chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line-2);border-radius:30px;
+  padding:7px 13px;font-size:13px;background:#fff;cursor:pointer;transition:all .12s;user-select:none;
+}
+.chip input{position:absolute;opacity:0;width:0;height:0}
+.chip .dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--line-2);flex:none;transition:.12s}
+.chip:has(input:checked){background:var(--teal-soft);border-color:var(--teal-2);color:var(--teal)}
+.chip:has(input:checked) .dot{border-color:var(--teal-2);background:var(--teal-2);box-shadow:inset 0 0 0 2px #fff}
+.chip.box .dot{border-radius:4px}
+
+/* radio inline groups */
+.radioset{display:flex;flex-wrap:wrap;gap:7px}
+.rbtn{position:relative}
+.rbtn input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.rbtn span{display:inline-block;padding:6px 13px;border:1px solid var(--line-2);border-radius:8px;font-size:13px;background:#fff;transition:.12s}
+.rbtn input:checked + span{background:var(--teal);color:#fff;border-color:var(--teal)}
+.rowline{display:grid;grid-template-columns:170px 1fr;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid var(--paper-2)}
+.rowline:last-child{border-bottom:none}
+.rowline .lbl{font-size:13px;font-weight:600;color:var(--ink)}
+@media(max-width:640px){.rowline{grid-template-columns:1fr;gap:5px}}
+
+/* flag pill */
+.flag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:4px 11px;border-radius:20px;margin-top:6px}
+.flag.ok{background:var(--ok-bg);color:var(--ok)}
+.flag.warn{background:var(--warn-bg);color:var(--warn)}
+.flag.bad{background:var(--bad-bg);color:var(--bad)}
+.flag.neutral{background:var(--paper-2);color:var(--muted)}
+.refnote{font-size:11.5px;color:var(--muted);margin-top:4px;font-style:italic}
+
+/* questionnaire */
+.q-meta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.q-legend{font-size:12px;color:var(--muted);background:var(--paper-2);border:1px solid var(--line);border-radius:9px;padding:9px 13px;flex:1;min-width:200px}
+.qtable{display:flex;flex-direction:column;gap:2px}
+.qsub{font-family:var(--serif);font-size:15px;color:var(--rust);margin:14px 0 6px}
+.qitem{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:9px 12px;border-radius:10px;border:1px solid var(--paper-2)}
+.qitem:nth-child(even){background:#fbf9f3}
+.qitem .qtx{font-size:13.5px}
+.qitem .qtx b{color:var(--rust);font-weight:700;margin-right:6px}
+.scale{display:flex;gap:5px}
+.scale .rbtn span{min-width:30px;text-align:center;padding:6px 0;font-weight:600}
+@media(max-width:560px){.qitem{grid-template-columns:1fr}.scale{flex-wrap:wrap}}
+
+/* score cards */
+.scorebar{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:18px}
+.scorecard{border:1px solid var(--line);border-radius:12px;padding:14px 15px;background:linear-gradient(180deg,#fff,#fbf9f3)}
+.scorecard .k{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.scorecard .v{font-family:var(--serif);font-size:30px;line-height:1.1;margin:3px 0}
+.scorecard .v small{font-size:15px;color:var(--muted)}
+.scorecard .tag{font-size:12px;font-weight:600;padding:2px 9px;border-radius:20px;display:inline-block}
+
+/* reference modal */
+.modal-bg{position:fixed;inset:0;background:rgba(19,32,31,.5);backdrop-filter:blur(3px);z-index:80;display:grid;place-items:center;padding:20px}
+.modal{background:var(--paper);border-radius:18px;max-width:780px;width:100%;max-height:86vh;overflow:auto;box-shadow:0 30px 80px -20px rgba(0,0,0,.5);border:1px solid var(--line)}
+.modal-head{position:sticky;top:0;background:var(--teal);color:#fff;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.modal-head h2{color:#fff;font-size:20px;flex:1}
+.modal-head .btn{background:rgba(255,255,255,.16)}
+.modal-head .btn:hover{background:rgba(255,255,255,.28)}
+.modal-body{padding:22px}
+.reftable{width:100%;border-collapse:collapse;font-size:12.5px;margin:8px 0 20px;background:#fff;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.reftable caption{font-family:var(--serif);font-size:15px;text-align:left;color:var(--teal);margin-bottom:6px;caption-side:top}
+.reftable th,.reftable td{border:1px solid var(--line);padding:6px 9px;text-align:left}
+.reftable th{background:var(--teal-soft);color:var(--teal);font-weight:600}
+.reftable tr:nth-child(even) td{background:#fbf9f3}
+.refsrc{font-size:11px;color:var(--muted);font-style:italic;margin:-12px 0 18px}
+
+/* toast */
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:11px 20px;border-radius:30px;font-size:13.5px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:100;box-shadow:0 10px 30px -8px rgba(0,0,0,.5)}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+footer.appfoot{text-align:center;color:var(--muted);font-size:12px;padding:10px 20px 30px}
+footer.appfoot b{color:var(--teal-2)}
+
+/* PRO */
+.pro-badge{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.12em;color:#fff;background:var(--gold);padding:2px 7px;border-radius:6px;vertical-align:middle;margin-left:4px}
+.brandhead{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 18px;margin-bottom:4px}
+.brandhead.empty{display:none}
+.brandhead img{height:46px;width:auto;max-width:130px;object-fit:contain;border-radius:8px}
+.brandhead b{font-family:var(--serif);font-size:18px;color:var(--teal);display:block;line-height:1.1}
+.brandhead span{font-size:13px;color:var(--muted)}
+.evo-metric{display:flex;gap:7px;flex-wrap:wrap;margin:6px 0 14px}
+.evo-chart{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:16px}
+.modal-field{margin-bottom:14px}
+.modal-field label{display:block;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--teal-2);margin-bottom:5px}
+
+/* print */
+@media print{
+  .topbar,.side,.nav,.no-print,#toast{display:none !important}
+  body{background:#fff}
+  .layout{display:block;max-width:none;padding:0}
+  .section{box-shadow:none;border:1px solid #ccc;break-inside:avoid;margin-bottom:10px}
+  .section.collapsed .sec-body{display:block !important}
+  .sec-head .chev{display:none}
+  .chip:has(input:checked){-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+<!-- ===================== LOGIN ===================== -->
+<div id="login">
+  <div class="login-card">
+    <div class="brand-row">
+      <div class="brand-mark">V</div>
+      <div>
+        <div class="sub">Fonoaudiología · USS</div>
+        <h1>Evaluación de la Voz</h1>
+      </div>
+    </div>
+    <div id="authView">
+      <h2>Inicia sesión</h2>
+      <p class="lead">Accede con el correo de tu suscripción para usar la herramienta.</p>
+      <label class="fld" for="email">Correo</label>
+      <input class="txt" id="email" type="email" placeholder="nombre@ejemplo.com" autocomplete="email">
+      <div style="height:12px"></div>
+      <label class="fld" for="password">Contraseña</label>
+      <input class="txt" id="password" type="password" placeholder="Tu contraseña" autocomplete="current-password">
+      <div id="authMsg" class="authmsg"></div>
+      <button class="btn block" id="enterBtn">Entrar</button>
+      <button class="btn ghost block" id="signupBtn">Crear cuenta</button>
+      <div class="note">Usa el mismo correo con el que compraste la suscripción. Tus fichas se guardan de forma privada en este dispositivo.</div>
+      <a class="prolink" href="https://pay.hotmart.com/TU-CODIGO-DE-PRODUCTO" target="_blank" rel="noopener">✦ ¿Aún no tienes suscripción? Conócela aquí →</a>
+    </div>
+
+    <div id="blockedView" class="hidden">
+      <h2>Suscripción inactiva</h2>
+      <p class="lead" id="blockedMsg">Tu cuenta no tiene una suscripción activa en este momento.</p>
+      <div class="note">Cuenta: <b id="blockedEmail"></b></div>
+      <a class="btn block" id="subBtn" href="https://pay.hotmart.com/TU-CODIGO-DE-PRODUCTO" target="_blank" rel="noopener" style="text-decoration:none">Activar suscripción</a>
+      <button class="btn ghost block" id="recheckBtn">Ya pagué — volver a comprobar</button>
+      <button class="btn ghost block" id="blockedLogout">Usar otra cuenta</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== APP ===================== -->
+<div id="app" class="hidden">
+  <div class="topbar no-print">
+    <div class="topbar-inner">
+      <div class="brand-mark">V</div>
+      <div class="ttl">Ficha Clínica <span class="pro-badge">PRO</span><small>Evaluación de la Voz</small></div>
+      <div class="spacer"></div>
+      <div class="who"><span>Sesión:</span><b id="whoEmail"></b></div>
+      <div class="toolbar">
+        <button class="btn sm ghost" id="refBtn">Datos normativos</button>
+        <button class="btn sm ghost" id="brandBtn">Mi consulta</button>
+        <button class="btn sm ghost" id="evoBtn">Evolución</button>
+        <button class="btn sm ghost" id="cloneBtn">+ Eval. paciente</button>
+        <button class="btn sm ghost" id="newBtn">Nueva</button>
+        <button class="btn sm" id="saveBtn">Guardar</button>
+        <button class="btn sm rust" id="pdfBtn">Exportar PDF</button>
+        <button class="btn sm ghost" id="csvBtn">CSV</button>
+        <button class="btn sm ghost" id="bkBtn">Respaldo</button>
+        <button class="btn sm ghost" id="importBtn">Abrir</button>
+        <button class="btn sm ghost" id="logoutBtn">Cambiar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="layout">
+    <!-- SIDEBAR -->
+    <aside class="side no-print">
+      <div class="side-card" style="margin-bottom:14px">
+        <div class="side-head"><h3>Mis fichas</h3><span class="cnt" id="fichaCount">0</span></div>
+        <ul class="ficha-list" id="fichaList"></ul>
+        <div class="side-empty hidden" id="fichaEmpty">Aún no guardas fichas.<br>Completa y pulsa <b>Guardar</b>.</div>
+      </div>
+      <div class="side-card">
+        <div class="side-head"><h3>Secciones</h3></div>
+        <ul class="nav" id="navList"></ul>
+      </div>
+    </aside>
+
+    <!-- MAIN FORM -->
+    <main class="main">
+      <div id="brandHeader" class="brandhead empty"></div>
+      <div class="formwrap" id="formwrap"><!-- sections injected --></div>
+      <footer class="appfoot">Ficha de Evaluación de la Voz · Escuela de Fonoaudiología · Universidad San Sebastián<br>Adaptación digital de la ficha clínica, VHI, V-RQOL y datos normativos del Internado Área de Voz.</footer>
+    </main>
+  </div>
+</div>
+
+<div id="toast"></div>
+<input type="file" id="fileInput" accept="application/json" class="hidden">
+
+<script>
+/* ============================================================
+   FICHA CLÍNICA · EVALUACIÓN DE LA VOZ
+   App autónoma. Persistencia local por correo (localStorage).
+   ============================================================ */
+const $ = (s,c=document)=>c.querySelector(s);
+const $$ = (s,c=document)=>[...c.querySelectorAll(s)];
+let CURRENT_EMAIL = null;
+let CURRENT_ID = null;
+
+/* ---------- helpers de UI ---------- */
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2200);}
+function esc(s){return (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function uid(){return 'f'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
+function fmtDate(ts){const d=new Date(ts);return d.toLocaleDateString('es-CL',{day:'2-digit',month:'short',year:'numeric'})+' '+d.toLocaleTimeString('es-CL',{hour:'2-digit',minute:'2-digit'});}
+
+/* ---------- generadores de controles ---------- */
+function chk(name,label){return `<label class="chip box"><input type="checkbox" name="${name}"><span class="dot"></span>${label}</label>`;}
+function radio(name,opts){return `<div class="radioset">`+opts.map(o=>`<label class="rbtn"><input type="radio" name="${name}" value="${esc(o)}"><span>${o}</span></label>`).join('')+`</div>`;}
+function txt(name,ph='',type='text'){return `<input class="txt" type="${type}" name="${name}" placeholder="${ph}">`;}
+function field(label,inner){return `<div class="field"><label>${label}</label>${inner}</div>`;}
+function area(name,ph=''){return `<textarea class="txt" name="${name}" placeholder="${ph}"></textarea>`;}
+
+/* ============================================================
+   ESTRUCTURA DEL FORMULARIO CLÍNICO
+   ============================================================ */
+const SECTIONS = [
+{id:'datos',title:'Datos de la evaluación',html:`
+  <div class="grid g4">
+    ${field('Ficha N°',txt('ev_ficha'))}
+    ${field('Fecha de evaluación',txt('ev_fecha','','date'))}
+    ${field('Evaluador/a',txt('ev_evaluador'))}
+    ${field('Institución',txt('ev_institucion'))}
+  </div>`},
+
+{id:'ident',title:'1 · Identificación',html:`
+  <div class="grid g3">
+    ${field('Nombre',txt('id_nombre'))}
+    ${field('Edad',txt('id_edad','','number'))}
+    ${field('RUT',txt('id_rut'))}
+    ${field('Teléfono',txt('id_tel'))}
+    ${field('Fecha de nacimiento',txt('id_fnac','','date'))}
+    ${field('Sexo / Voz',radio('id_sexo',['Masculino','Femenino']))}
+    ${field('Dirección',txt('id_dir'))}
+    ${field('Ocupación',txt('id_ocup'))}
+    ${field('Años de trabajo',txt('id_anios','','number'))}
+    ${field('Horas semanales',txt('id_horas','','number'))}
+    ${field('Uso vocal',txt('id_uso','Profesional / habitual / ocasional'))}
+  </div>
+  <div class="grid" style="margin-top:14px">
+    ${field('Motivo de consulta',area('id_motivo'))}
+    ${field('Observaciones',area('id_obs'))}
+  </div>`},
+
+{id:'anamnesis',title:'2 · Anamnesis',html:`
+  ${field('Antecedentes mórbidos relevantes',area('an_morbidos'))}
+  <div class="chips" style="margin:10px 0">
+    ${chk('an_amigdalitis','Amigdalitis')}${chk('an_sinusitis','Sinusitis')}${chk('an_bronquitis','Bronquitis')}${chk('an_faringitis','Faringitis')}
+  </div>
+  <div class="grid g2">
+    ${field('Enfermedades importantes',txt('an_enf'))}
+    ${field('Cirugías ORL',txt('an_cirugias_orl'))}
+    ${field('Otras cirugías',txt('an_otras_cirugias'))}
+    ${field('Tratamiento fonoaudiológico previo',txt('an_tto_previo'))}
+  </div>
+  <div class="grid" style="margin-top:14px">
+    ${field('Medicamentos (cuáles, para qué, medicado o automedicado)',area('an_medic'))}
+    ${field('Informe / Diagnóstico ORL',area('an_orl'))}
+  </div>
+
+  <div class="subhead">Síntomas rinofaríngeos</div>
+  <div class="chips">${chk('an_odinofagia','Odinofagia')}${chk('an_halitosis','Halitosis')}${chk('an_congestion','Congestión nasal')}</div>
+  ${field('Observaciones',txt('an_rino_obs'))}
+
+  <div class="subhead">Síntomas alérgicos</div>
+  <div class="chips">${chk('an_rinorrea','Rinorrea acuosa')}${chk('an_estornudos','Estornudos')}${chk('an_prurito','Prurito nasal')}${chk('an_picazon','Picazón faríngea')}</div>
+  ${field('Observaciones',txt('an_alerg_obs'))}
+
+  <div class="subhead">Síntomas endocrinos</div>
+  <div class="grid g3">
+    ${field('Tto. hormonal',chk('an_hormonal','Sí'))}
+    ${field('¿Cuál?',txt('an_hormonal_cual'))}
+    ${field('Obs. ciclo menstrual',txt('an_ciclo'))}
+  </div>
+  ${field('Otros',txt('an_endoc_otros'))}
+
+  <div class="subhead">Síntomas neurológicos</div>
+  <div class="chips">${chk('an_astenia','Astenia')}${chk('an_perdida_energia','Pérdida de energía')}${chk('an_depresion','Depresión')}${chk('an_angustia','Angustia')}${chk('an_llanto','Llanto fácil')}</div>
+  ${field('Tratamiento psicólogo / psiquiatra',txt('an_psico'))}
+  ${field('Observaciones',txt('an_neuro_obs'))}
+
+  <div class="subhead">Síntomas osteoarticulares</div>
+  <div class="chips">${chk('an_postural','Alteraciones posturales')}${chk('an_bruxismo','Bruxismo')}${chk('an_dolor_art','Dolor articular')}${chk('an_hiperlax','Hiperlaxitud')}</div>
+  <div class="grid g2">${field('¿Cuál? alteración postural',txt('an_postural_cual'))}${field('Obs.',txt('an_osteo_obs'))}</div>
+
+  <div class="subhead">Síntomas otológicos</div>
+  <div class="chips">${chk('an_otalgia','Otalgia')}${chk('an_otorrea','Otorrea')}${chk('an_hipoacusia','Hipoacusia')}${chk('an_vertigo','Vértigo')}</div>
+  ${field('Otros',txt('an_oto_otros'))}`},
+
+{id:'sintomas',title:'3 · Síntomas vocales',html:`
+  <div class="chips">
+    ${chk('sv_alteracion','Alteración de la voz')}${chk('sv_cansancio','Cansancio vocal')}${chk('sv_perdida','Pérdida de la voz')}${chk('sv_perdida_agudos','Pérdida de tonos agudos')}
+    ${chk('sv_dolor','Dolor al hablar')}${chk('sv_ardor','Ardor')}${chk('sv_carraspeo','Carraspeo')}${chk('sv_flexib','Pérdida flexibilidad vocal')}
+    ${chk('sv_mucosidad','Mucosidades')}${chk('sv_sequedad','Sequedad')}${chk('sv_tos','Tos')}${chk('sv_apretada','Sens. garganta apretada')}
+    ${chk('sv_cuerpo','Sens. cuerpo extraño')}${chk('sv_musculares','Dolores musculares')}${chk('sv_quiebres','Quiebres vocales')}
+  </div>
+  <div class="grid" style="margin-top:14px">
+    ${field('Otro síntoma',txt('sv_otro'))}
+    ${field('Sintomatología relevante (detallar)',area('sv_detalle'))}
+    ${field('Cuando tiene problemas en su voz, ¿qué hace para mejorarla?',area('sv_mejora'))}
+  </div>`},
+
+{id:'aparicion',title:'4 · Modo de aparición',html:`
+  <div class="grid g2">
+    ${field('Tiempo de evolución',txt('ap_evolucion'))}
+    ${field('A qué asocia la aparición',txt('ap_asocia'))}
+  </div>
+  <div class="rowline"><span class="lbl">Modo de presentación</span>${radio('ap_modo',['Brusco','Progresivo','Intermitente','Continuo'])}</div>
+  <div class="rowline"><span class="lbl">Empeora</span>${radio('ap_empeora',['En la mañana','En la tarde','En la noche'])}</div>
+  <div class="rowline"><span class="lbl">¿Mejora con el descanso?</span>${radio('ap_descanso',['Sí','No','En parte'])}</div>`},
+
+{id:'autoperc',title:'5 · Autopercepción de la disfonía',html:`
+  ${field('Características de su voz (actual)',area('au_caract_actual'))}
+  <div class="grid g2">
+    ${field('Calificación (nota) antes del problema',txt('au_nota_antes'))}
+    ${field('Calificación actual',txt('au_nota_actual'))}
+  </div>
+  ${field('Características de la voz de antes',area('au_caract_antes'))}
+  <div class="rowline"><span class="lbl">Se considera una persona</span>${radio('au_persona',['Conversadora','Muy conversadora','Callada','Muy callada'])}</div>
+  ${field('¿Cómo le gustaría que fuera su voz? / ¿Qué le gustaría lograr?',area('au_meta'))}`},
+
+{id:'fonotrauma',title:'6 · Conductas fonotraumáticas',html:`
+  ${field('Ambiente donde usa mayormente su voz',txt('ft_ambiente'))}
+  <div class="rowline"><span class="lbl">Caract. ambiente</span><div class="chips">${chk('ft_calef','Calefaccionado')}${chk('ft_humedo','Húmedo')}${chk('ft_frio','Frío')}${chk('ft_ruidoso','Ruidoso')}${chk('ft_polvo','Polvo')}</div></div>
+  ${field('Otras características',txt('ft_otras'))}
+  <div class="subhead">Cómo usa su voz / hábitos</div>
+  <div class="chips">
+    ${chk('ft_canta','Canta mucho')}${chk('ft_imita','Imita voces')}${chk('ft_grita','Grita')}${chk('ft_ninos','Usa su voz con niños')}
+    ${chk('ft_irritantes','Alimentos irritantes')}${chk('ft_cafe','Café')}${chk('ft_alcohol','Alcohol')}${chk('ft_cigarro','Cigarro')}
+  </div>
+  <div class="grid g2" style="margin-top:12px">
+    ${field('Tiempo entre última comida y acostarse',txt('ft_comida'))}
+    ${field('Consumo de agua diario (cantidad)',txt('ft_agua'))}
+    ${field('Síntomas de reflujo (cuáles)',txt('ft_reflujo'))}
+    ${field('Observaciones',txt('ft_obs'))}
+  </div>`},
+
+{id:'parametros',title:'7 · Parámetros asociados a la fonación',html:`
+  <div class="subhead">7.2 · Tonicidad y postura cabeza-cuello</div>
+  ${['Flexión','Extensión','Lateralización izq.','Lateralización der.','Rotación'].map((m,i)=>
+    `<div class="rowline"><span class="lbl">${m}</span>${radio('pf_cuello_'+i,['Normal','Acortado','Dolor','Crujido'])}</div>`).join('')}
+  <div class="subhead">7.3 · Tensión muscular <span style="font-size:11px;font-weight:400;color:var(--muted)">(A=acortamiento · P=punto de dolor · T=tensión)</span></div>
+  <div class="grid g3">
+    ${field('Suprahioídea',txt('pf_suprahioidea'))}
+    ${field('Infrahioídea',txt('pf_infrahioidea'))}
+    ${field('Cervical',txt('pf_cervical'))}
+  </div>
+  <div class="subhead">7.4 · Evaluación laríngea</div>
+  ${field('Altura laríngea (hioides) en relación a columna cervical',txt('pf_altura_lar'))}
+  <div class="rowline"><span class="lbl">Lateralización izq.</span>${radio('pf_lat_izq',['Adecuada','Reducida','Crackeo laríngeo'])}</div>
+  <div class="rowline"><span class="lbl">Lateralización der.</span>${radio('pf_lat_der',['Adecuada','Reducida','Crackeo laríngeo'])}</div>
+  <div class="rowline"><span class="lbl">Rotación</span>${radio('pf_rotacion',['Reducida der.','Reducida izq.','Adecuada'])}</div>
+  <div class="rowline"><span class="lbl">Espacio cricotiroídeo</span>${radio('pf_cricot',['Adecuado','Reducido'])}</div>
+  <div class="rowline"><span class="lbl">Espacio tirohioídeo</span>${radio('pf_tirohi',['Adecuado','Reducido'])}</div>
+  ${field('Comportamiento de laringe en fonación',area('pf_comport'))}
+  ${field('Observaciones',txt('pf_lar_obs'))}
+  <div class="subhead">7.5 · OFA</div>
+  <div class="grid g2">
+    ${field('Dentición',txt('ofa_denticion'))}
+    ${field('Paladar',txt('ofa_paladar'))}
+  </div>
+  <div class="rowline"><span class="lbl">Mordida</span>${radio('ofa_mordida',['Normal','Abierta anterior','Bis a bis','Clase II','Clase III'])}</div>
+  <div class="chips" style="margin:8px 0">${chk('ofa_bruxismo','Signos de bruxismo')}${chk('ofa_protesis','Prótesis')}${chk('ofa_improntas','Improntas dentales marcadas')}</div>
+  <div class="rowline"><span class="lbl">Movimientos linguales</span><div class="chips">${chk('ofa_elev','Elevación')}${chk('ofa_desc','Descenso')}${chk('ofa_latd','Lat. der.')}${chk('ofa_lati','Lat. izq.')}</div></div>
+  <div class="grid g2" style="margin-top:8px">
+    ${field('Obs. deglución',txt('ofa_deglucion'))}
+    ${field('Obs. articulación',txt('ofa_articulacion'))}
+  </div>
+  ${field('Musculatura masticatoria (masétero/temporal)',txt('ofa_mastic'))}
+  <div class="rowline"><span class="lbl">ATM</span><div class="chips">${chk('ofa_atm_dolor','Dolor')}${chk('ofa_atm_sublux','Subluxación')}${chk('ofa_atm_crujido','Crujido')}</div></div>
+  <div class="rowline"><span class="lbl">Apertura bucal en fonación</span>${radio('ofa_apertura',['Normal','Reducida'])}</div>`},
+
+{id:'respiracion',title:'8 · Respiración',html:`
+  <div class="rowline"><span class="lbl">Modo en reposo</span>${radio('re_reposo',['Oral','Nasal','Mixto'])}</div>
+  <div class="rowline"><span class="lbl">Modo en fonación</span>${radio('re_fonacion',['Oral','Nasal','Mixto'])}</div>
+  <div class="rowline"><span class="lbl">Permeabilidad nasal</span>${radio('re_permeab',['Adecuada','Reducida der.','Reducida izq.'])}</div>
+  <div class="rowline"><span class="lbl">Tipo respiratorio</span>${radio('re_tipo',['Costal superior','Abdominal','Costo-diafragmático'])}</div>
+  <div class="rowline"><span class="lbl">CFR (coordinación)</span>${radio('re_cfr',['Adecuada (1-2 insp.)','Alterada (3-4 insp.)','Muy alterada (+5)'])}</div>
+  <div class="grid g2" style="margin-top:10px">
+    ${field('Funcionalidad del diafragma',txt('re_diafragma'))}
+    ${field('Músculos involucrados en respiración',txt('re_musculos'))}
+  </div>`},
+
+{id:'vocales',title:'9 · Parámetros vocales',html:`
+  <div class="rowline"><span class="lbl">Emisión</span>${radio('pv_emision',['Normal','Disfónica','Afónica'])}</div>
+  <div class="rowline"><span class="lbl">Tono</span>${radio('pv_tono',['Desplazado a agudos','Normal','Desplazado a graves'])}</div>
+
+  <div class="subhead">Tono medio hablado (TMH) · F0</div>
+  <p class="help">Ingresa F0 medida y selecciona el sexo en Identificación para ver el rango de referencia automático.</p>
+  <div class="grid g3">
+    ${field('Nota musical',txt('pv_tmh_nota'))}
+    ${field('F0 (Hz)',txt('pv_tmh_hz','','number'))}
+    ${field('Extensión tonal',txt('pv_extension','desde – hasta'))}
+  </div>
+  <div id="flag_f0"></div>
+
+  <div class="rowline"><span class="lbl">Quiebres tonales</span>${radio('pv_quiebres',['Ausente','Al agudo','Al grave'])}</div>
+  <div class="rowline"><span class="lbl">Temblor vocal</span>${radio('pv_temblor',['Ausente','Presente','Inconstante'])}</div>
+  <div class="rowline"><span class="lbl">Ataque vocal</span>${radio('pv_ataque',['Eutónico','Soplado','Duro'])}</div>
+
+  <div class="subhead">Intensidad</div>
+  <div class="grid g2">
+    ${field('Intensidad (dB)',txt('pv_intensidad','','number'))}
+    ${field('Regulación',radio('pv_int_reg',['Adecuada','Elevada','Disminuida']))}
+  </div>
+  <div class="rowline"><span class="lbl">Volumen intenso</span>${radio('pv_volumen',['Lo logra','Con esfuerzo','No al agudo'])}</div>
+
+  <div class="subhead">Índice S/Z · S/E (función respiratoria–laríngea)</div>
+  <p class="help">/s/ es el numerador. Valor normal ≈ 1. Según Farías (2007) un índice ≥ 1,2 sugiere patología laríngea.</p>
+  <div class="grid g3">
+    ${field('Tiempo /S/ (seg)',txt('pv_s','','number'))}
+    ${field('Tiempo /E/ o /A/ (seg)',txt('pv_e','','number'))}
+    ${field('Índice S/E',txt('pv_sz','calculado','number'))}
+  </div>
+  <div id="flag_sz"></div>
+
+  <div class="subhead">Tiempo máximo de fonación (TMF)</div>
+  <p class="help">Valores &lt; 10 seg se consideran patológicos (Casado, Pérez y Adrián). Farías: hombres 25–35 s · mujeres 15–25 s.</p>
+  ${field('TMF (seg)',txt('pv_tmf','','number'))}
+  <div id="flag_tmf"></div>
+
+  <div class="subhead">Parámetros de timbre</div>
+  <div class="rowline"><span class="lbl">Foco de resonancia</span>${radio('pv_foco',['Rinofonía','Hiponasal','Faríngea','Engolada','Laringofaríngea','Foco equilibrado'])}</div>
+  <div class="rowline"><span class="lbl">Color</span>${radio('pv_color',['Claro','Oscuro','Medio'])}</div>
+  <div class="rowline"><span class="lbl">Brillo</span>${radio('pv_brillo',['Opaco','Estridente','Equilibrado'])}</div>
+  <div class="rowline"><span class="lbl">Colocación</span>${radio('pv_coloc',['Anterior','Posterior','Media'])}</div>
+
+  <div class="subhead">Evaluación perceptual · GRBAS / RASATI</div>
+  <p class="help">0 = normal · 1 = leve · 2 = moderado · 3 = severo</p>
+  ${['R · Ronquera','A · Aspereza','S · Soplosidad','A · Astenia','T · Tensión','I · Inestabilidad'].map((p,i)=>
+    `<div class="rowline"><span class="lbl">${p}</span>${radio('pv_rasati_'+i,['0','1','2','3'])}</div>`).join('')}`},
+
+{id:'praat',title:'Análisis acústico · Praat',html:`
+  <p class="help">Parámetros del <b>Voice report</b> de Praat (vocal sostenida estable). En Praat: abre el sonido → <b>View &amp; Edit</b> → selecciona un tramo estable de fonación → menú <b>Pulses ▸ Voice report</b>. Selecciona el sexo en Identificación para comparar.</p>
+  <div class="grid g3">
+    ${field('Vocal analizada',radio('pr_vocal',['/a/','/e/','/i/','/o/','/u/']))}
+    ${field('Tarea',radio('pr_tarea',['Vocal sostenida','Lectura','Habla espontánea']))}
+  </div>
+
+  <div class="subhead">Frecuencia fundamental (vocal sostenida)</div>
+  <div class="grid g4">
+    ${field('F0 media (Hz)',txt('pr_f0_media','','number'))}
+    ${field('F0 mínima (Hz)',txt('pr_f0_min','','number'))}
+    ${field('F0 máxima (Hz)',txt('pr_f0_max','','number'))}
+    ${field('Desv. estándar (Hz)',txt('pr_f0_ds','','number'))}
+  </div>
+
+  <div class="subhead">Jitter (perturbación de frecuencia)</div>
+  <p class="help">Umbral de referencia frecuente en Praat: jitter (local) ≤ 1,04 %.</p>
+  <div class="grid g4">
+    ${field('Jitter local (%)',txt('pr_jitter_local','','number'))}
+    ${field('Jitter local abs. (µs)',txt('pr_jitter_abs','','number'))}
+    ${field('RAP (%)',txt('pr_rap','','number'))}
+    ${field('PPQ5 (%)',txt('pr_ppq5','','number'))}
+  </div>
+  <div id="flag_jitter"></div>
+
+  <div class="subhead">Shimmer (perturbación de amplitud)</div>
+  <p class="help">Umbral de referencia frecuente en Praat: shimmer (local) ≤ 3,81 % · ≤ 0,35 dB.</p>
+  <div class="grid g4">
+    ${field('Shimmer local (%)',txt('pr_shimmer_local','','number'))}
+    ${field('Shimmer local (dB)',txt('pr_shimmer_db','','number'))}
+    ${field('APQ3 (%)',txt('pr_apq3','','number'))}
+    ${field('APQ5 / APQ11 (%)',txt('pr_apq5','','number'))}
+  </div>
+  <div id="flag_shimmer"></div>
+
+  <div class="subhead">Relación armónico–ruido (HNR)</div>
+  <p class="help">HNR de Praat: a mayor valor, menos ruido. Vocal sostenida normal ≈ ≥ 20 dB.</p>
+  <div class="grid g3">
+    ${field('HNR (dB)',txt('pr_hnr','','number'))}
+    ${field('NHR (si aplica)',txt('pr_nhr','','number'))}
+  </div>
+  <div id="flag_hnr"></div>
+
+  <div class="subhead">Índice de Severidad de Disfonía (DSI)</div>
+  <p class="help">Se calcula automáticamente combinando TMF (sección 9), F0 máxima, intensidad mínima y jitter local.</p>
+  <div class="grid g3">
+    ${field('Intensidad mínima · I-low (dB)',txt('pr_ilow','','number'))}
+  </div>
+  <div id="flag_dsi"></div>
+
+  <div class="subhead">Formantes (Hz)</div>
+  <p class="help">En Praat: Formant ▸ Formant listing, o el cursor sobre el espectrograma. Ver tabla de referencia vocálica en «Datos normativos».</p>
+  <div class="grid g4">
+    ${field('F1',txt('pr_f1','','number'))}
+    ${field('F2',txt('pr_f2','','number'))}
+    ${field('F3',txt('pr_f3','','number'))}
+    ${field('F4',txt('pr_f4','','number'))}
+  </div>
+
+  <div class="subhead">Clasificación del tipo de voz (NCVS)</div>
+  <div class="rowline"><span class="lbl">Tipo de señal</span>${radio('pr_tipo_voz',['Tipo I (periódica)','Tipo II (subarmónicos/roturas)','Tipo III (caótica)'])}</div>
+  <p class="help">Tipo I: se analiza con parámetros de perturbación (jitter, shimmer, HNR). Tipo II y III: análisis perceptual y visual (espectrograma); los parámetros de perturbación pierden validez.</p>
+
+  ${field('Observaciones del análisis acústico',area('pr_obs'))}`},
+
+{id:'canto',title:'10 · Voz cantada',html:`
+  ${field('Dificultad principal',area('vc_dificultad'))}
+  <div class="rowline"><span class="lbl">Estudios previos</span>${radio('vc_estudios',['Popular','Lírico','No'])}</div>
+  <div class="grid g3">
+    ${field('Años de estudio',txt('vc_anios','','number'))}
+    ${field('Estilos de canto',txt('vc_estilos'))}
+    ${field('Ensayos (n° / horas semanales)',txt('vc_ensayos'))}
+  </div>
+  <div class="rowline"><span class="lbl">Acompañamiento</span>${radio('vc_acomp',['Pista','Música en vivo','A capella'])}</div>
+  <div class="rowline"><span class="lbl">Clasificación vocal</span>${radio('vc_clasif',['Soprano','Mezzosoprano','Contralto','Tenor','Barítono','Bajo'])}</div>
+  <div class="subhead">Técnica vocal</div>
+  <div class="rowline"><span class="lbl">Pasaje vocal</span>${radio('vc_pasaje',['Quiebres','No lo logra','Buen manejo'])}</div>
+  <div class="rowline"><span class="lbl">Vibrato</span>${radio('vc_vibrato',['Adecuado','Inconsistente','No presenta'])}</div>
+  <div class="rowline"><span class="lbl">Tensión en el canto</span><div class="chips">${chk('vc_t_cervical','Cervical')}${chk('vc_t_laringea','Laríngea')}${chk('vc_t_postural','Compensaciones posturales')}</div></div>
+  <div class="rowline"><span class="lbl">Manejo de intensidad</span>${radio('vc_intensidad',['Adecuada','Con esfuerzo','No lo logra'])}</div>
+  <div class="rowline"><span class="lbl">Afinación</span>${radio('vc_afinacion',['Adecuada','Con dificultad','No lo logra'])}</div>
+  <div class="rowline"><span class="lbl">Actitud física</span>${radio('vc_actitud',['Adecuada','Tensión','Debilidad'])}</div>
+  <div class="rowline"><span class="lbl">Apoyo respiratorio</span>${radio('vc_apoyo',['Adecuado','Inconsistente','No presenta'])}</div>
+  <div class="rowline"><span class="lbl">Tipo respiratorio</span>${radio('vc_tipo_resp',['C. superior','Costo-diafragmático','Abdominal'])}</div>
+  ${field('Observaciones',area('vc_obs'))}`},
+];
+
+/* ============================================================
+   CUESTIONARIOS
+   ============================================================ */
+const VHI = {
+  F:["Por culpa de mi voz la gente tiene dificultades para oírme.",
+     "La gente tiene dificultades para entenderme en un lugar ruidoso.",
+     "Mi familia tiene dificultades para escucharme cuando los llamo de un lugar a otro a través de la casa.",
+     "Ocupo el teléfono menos de lo que quisiera debido a mi voz.",
+     "Tiendo a evitar las conversaciones grupales debido a mi voz.",
+     "Hablo menos de lo acostumbrado con familiares, vecinos y conocidos debido a mi voz.",
+     "La gente me pide que le repita lo que digo cuando conversamos cara a cara.",
+     "Mis problemas vocales restringen mi vida personal y social.",
+     "Siento que me dejan fuera de las conversaciones debido a mi voz.",
+     "Mi problema vocal hace que disminuyan mis ingresos."],
+  P:["Me quedo sin aire cuando hablo.",
+     "La intensidad de mi voz varía a lo largo del día.",
+     "La gente me pregunta: ¿qué está mal con tu voz?",
+     "Mi voz suena chirriante y seca.",
+     "Siento como que tengo que tensar para producir la voz.",
+     "La claridad de mi voz es impredecible.",
+     "Trato de cambiar mi voz para que esta suene diferente.",
+     "Hago un gran esfuerzo para hablar.",
+     "Mi voz es peor durante la tarde.",
+     "Mi voz «me abandona» mientras estoy hablando."],
+  E:["Me pongo tenso cuando hablo con otros debido a mis problemas vocales.",
+     "La gente parece irritada cuando escucha mi voz.",
+     "Encuentro que la gente no comprende mi problema de voz.",
+     "Mi problema vocal me molesta.",
+     "Salgo menos debido a mi problema vocal.",
+     "Mi voz me hace sentir discapacitado.",
+     "Me siento molesto/a cuando la gente me pide que repita lo que estoy diciendo.",
+     "Me siento avergonzado/a cuando la gente me pide que repita lo que estoy diciendo.",
+     "Mi voz me hace sentir incompetente.",
+     "Estoy avergonzado/a de mi problema vocal."]
+};
+const VHI_LABELS={F:'Funcional',P:'Físico',E:'Emocional'};
+
+const RQOL = [
+  "Tengo dificultades para hablar fuerte o ser escuchado/a en ambientes ruidosos.",
+  "Me quedo sin aire y necesito inspirar frecuentemente mientras estoy hablando.",
+  "A veces no sé lo que se producirá cuando estoy hablando.",
+  "Algunas veces estoy ansioso/a o frustrado/a (debido a mi voz).",
+  "Algunas veces me deprimo (debido a mi voz).",
+  "Tengo problemas para utilizar el teléfono (debido a mi voz).",
+  "Tengo dificultades para hacer mi trabajo o practicar mi profesión (debido a mi voz).",
+  "Evito salir socialmente (debido a mi voz).",
+  "Debo repetir lo que digo para ser entendido.",
+  "Salgo menos (debido a mi voz)."
+];
+
+function buildVHISection(){
+  let body=`<div class="q-meta"><div class="q-legend"><b>Escala:</b> 0 Nunca · 1 Casi nunca · 2 Algunas veces · 3 Casi siempre · 4 Siempre. <br><span style="color:var(--muted)">Jacobson et al., 1997.</span></div></div>`;
+  ['F','P','E'].forEach(dom=>{
+    body+=`<div class="qsub">Parte ${dom==='F'?'I':dom==='P'?'II':'III'} · ${VHI_LABELS[dom]}</div><div class="qtable">`;
+    VHI[dom].forEach((q,i)=>{
+      body+=`<div class="qitem"><div class="qtx"><b>${dom}${i+1}</b>${q}</div><div class="scale">`+
+        [0,1,2,3,4].map(v=>`<label class="rbtn"><input type="radio" name="vhi_${dom}_${i}" value="${v}" data-q="vhi"><span>${v}</span></label>`).join('')+
+        `</div></div>`;
+    });
+    body+=`</div>`;
+  });
+  body+=`<div class="scorebar" id="vhi_scores"></div>`;
+  return body;
+}
+function buildRQOLSection(){
+  let body=`<div class="q-meta"><div class="q-legend"><b>Escala:</b> 1 Ninguno · 2 Pequeña molestia · 3 Molestia moderada · 4 Molestia grande · 5 Tan malo como puede ser.<br><span style="color:var(--muted)">Responda según las últimas 2 semanas. Hogikyan & Sethuraman, 1999. Mayor puntaje estándar = mejor calidad de vida.</span></div></div><div class="qtable">`;
+  RQOL.forEach((q,i)=>{
+    body+=`<div class="qitem"><div class="qtx"><b>${i+1}</b>${q}</div><div class="scale">`+
+      [1,2,3,4,5].map(v=>`<label class="rbtn"><input type="radio" name="rqol_${i}" value="${v}" data-q="rqol"><span>${v}</span></label>`).join('')+
+      `</div></div>`;
+  });
+  body+=`</div><div class="scorebar" id="rqol_scores"></div>`;
+  return body;
+}
+
+/* ============================================================
+   RENDER DEL FORMULARIO
+   ============================================================ */
+function renderForm(){
+  const wrap=$('#formwrap');
+  let html='';
+  SECTIONS.forEach(s=>{
+    html+=`<section class="section" id="sec_${s.id}">
+      <div class="sec-head" data-toggle="${s.id}"><div class="num">${secNum(s.title)}</div><h2>${secTitleClean(s.title)}</h2><span class="chev">▾</span></div>
+      <div class="sec-body">${s.html}</div></section>`;
+  });
+  // VHI
+  html+=`<section class="section" id="sec_vhi">
+    <div class="sec-head" data-toggle="vhi"><div class="num">★</div><h2>VHI · Índice de Discapacidad Vocal</h2><span class="chev">▾</span></div>
+    <div class="sec-body">${buildVHISection()}</div></section>`;
+  // RQOL
+  html+=`<section class="section" id="sec_rqol">
+    <div class="sec-head" data-toggle="rqol"><div class="num">★</div><h2>V-RQOL · Calidad de Vida y Voz</h2><span class="chev">▾</span></div>
+    <div class="sec-body">${buildRQOLSection()}</div></section>`;
+  wrap.innerHTML=html;
+  buildNav();
+  attachSectionToggles();
+  attachScoring();
+  attachNormative();
+  computeVHI(); computeRQOL();
+}
+function secNum(t){const m=t.match(/^(\d+)/);return m?m[1]:'·';}
+function secTitleClean(t){return t.replace(/^\d+\s·\s/,'');}
+
+function buildNav(){
+  const items=[...SECTIONS.map(s=>({id:s.id,t:s.title})),{id:'vhi',t:'★ VHI'},{id:'rqol',t:'★ V-RQOL'}];
+  $('#navList').innerHTML=items.map(s=>{
+    const n=/^\d/.test(s.t)?secNum(s.t):'';
+    const label=/^\d/.test(s.t)?secTitleClean(s.t):s.t.replace('★ ','');
+    return `<li><a href="#sec_${s.id}">${n?`<span class="ix">${n}</span>`:''}${label}</a></li>`;
+  }).join('');
+  $$('#navList a').forEach(a=>a.addEventListener('click',e=>{
+    e.preventDefault();const el=$(a.getAttribute('href'));
+    if(el){el.classList.remove('collapsed');el.scrollIntoView({behavior:'smooth',block:'start'});}
+  }));
+}
+function attachSectionToggles(){
+  $$('.sec-head').forEach(h=>h.addEventListener('click',()=>h.closest('.section').classList.toggle('collapsed')));
+}
+
+/* ============================================================
+   AUTOCÁLCULO VHI
+   ============================================================ */
+function vhiCat(score){ // por dominio (máx 40)
+  if(score<=20) return ['Leve','ok'];
+  if(score<=30) return ['Moderada','warn'];
+  return ['Severa','bad'];
+}
+function vhiCatGlobal(score){ // total (máx 120)
+  if(score<31) return ['Leve','ok'];
+  if(score<=60) return ['Moderada','warn'];
+  if(score<=90) return ['Severa','bad'];
+  return ['Grave','bad'];
+}
+function sumGroup(prefix,n){let s=0,ans=0;for(let i=0;i<n;i++){const el=$(`input[name="${prefix}${i}"]:checked`);if(el){s+=+el.value;ans++;}}return {s,ans};}
+function computeVHI(){
+  const F=sumGroup('vhi_F_',10),P=sumGroup('vhi_P_',10),E=sumGroup('vhi_E_',10);
+  const total=F.s+P.s+E.s, answered=F.ans+P.ans+E.ans;
+  const cF=vhiCat(F.s),cP=vhiCat(P.s),cE=vhiCat(E.s),cT=vhiCatGlobal(total);
+  const card=(k,val,max,cat,color)=>`<div class="scorecard"><div class="k">${k}</div><div class="v">${val}<small>/${max}</small></div><span class="tag flag ${color}">${cat}</span></div>`;
+  const box=$('#vhi_scores');
+  if(!box)return;
+  box.innerHTML=
+    card('Funcional (F)',F.s,40,cF[0],cF[1])+
+    card('Físico (P)',P.s,40,cP[0],cP[1])+
+    card('Emocional (E)',E.s,40,cE[0],cE[1])+
+    card('Total',total,120,cT[0],cT[1])+
+    `<div class="scorecard"><div class="k">Ítems respondidos</div><div class="v">${answered}<small>/30</small></div><span class="refnote">${answered<30?'Faltan ítems por responder':'Completo'}</span></div>`;
+}
+
+/* ============================================================
+   AUTOCÁLCULO V-RQOL
+   (mayor puntaje estándar = mejor calidad de vida)
+   ============================================================ */
+function rqolStd(raw,nItems){ // 100 - ((raw - n)/(5n - n))*100
+  const max=5*nItems;
+  return 100 - ((raw - nItems)/(max - nItems))*100;
+}
+function rqolLevel(std){
+  if(std>=87.5) return ['Excelente','ok'];
+  if(std>=62.5) return ['Regular a buena','ok'];
+  if(std>=37.5) return ['Baja a regular','warn'];
+  if(std>=12.5) return ['Baja','bad'];
+  return ['Lo peor posible','bad'];
+}
+function computeRQOL(){
+  const vals=[];let answered=0;
+  for(let i=0;i<10;i++){const el=$(`input[name="rqol_${i}"]:checked`);if(el){vals[i]=+el.value;answered++;}else vals[i]=null;}
+  const box=$('#rqol_scores');if(!box)return;
+  if(answered<10){
+    box.innerHTML=`<div class="scorecard"><div class="k">Estado</div><div class="v" style="font-size:18px">Incompleto</div><span class="refnote">Responde los 10 ítems para calcular los puntajes (${answered}/10).</span></div>`;
+    return;
+  }
+  const total=vals.reduce((a,b)=>a+b,0);
+  const seItems=[3,4,7,9], pfItems=[0,1,2,5,6,8]; // índices 0-based (4,5,8,10) y (1,2,3,6,7,9)
+  const seRaw=seItems.reduce((a,i)=>a+vals[i],0);
+  const pfRaw=pfItems.reduce((a,i)=>a+vals[i],0);
+  const stdTotal=rqolStd(total,10), stdSE=rqolStd(seRaw,4), stdPF=rqolStd(pfRaw,6);
+  const card=(k,v,cat,color)=>`<div class="scorecard"><div class="k">${k}</div><div class="v">${v.toFixed(1)}<small>/100</small></div><span class="tag flag ${color}">${cat}</span></div>`;
+  const lT=rqolLevel(stdTotal),lS=rqolLevel(stdSE),lP=rqolLevel(stdPF);
+  box.innerHTML=
+    card('Total',stdTotal,lT[0],lT[1])+
+    card('Físico–Funcional',stdPF,lP[0],lP[1])+
+    card('Social–Emocional',stdSE,lS[0],lS[1])+
+    `<div class="scorecard"><div class="k">Puntaje bruto</div><div class="v">${total}<small>/50</small></div><span class="refnote">Mayor estándar = mejor CV</span></div>`;
+}
+
+function attachScoring(){
+  $$('input[data-q="vhi"]').forEach(r=>r.addEventListener('change',computeVHI));
+  $$('input[data-q="rqol"]').forEach(r=>r.addEventListener('change',computeRQOL));
+}
+
+/* ============================================================
+   ALERTAS NORMATIVAS (F0 · S/Z · TMF)
+   ============================================================ */
+function getSexo(){const el=$('input[name="id_sexo"]:checked');return el?el.value:null;}
+function flag(el,cls,txt,ref){el.innerHTML=`<span class="flag ${cls}">${txt}</span>`+(ref?`<div class="refnote">${ref}</div>`:'');}
+
+function evalF0(){
+  const box=$('#flag_f0');if(!box)return;
+  const hz=parseFloat($('input[name="pv_tmh_hz"]').value);
+  const sexo=getSexo();
+  if(isNaN(hz)){box.innerHTML='';return;}
+  if(!sexo){flag(box,'neutral','Selecciona el sexo en Identificación para comparar','Ref. adulto: hombres ~100–165 Hz · mujeres ~190–262 Hz (Jackson Menaldi, 1992)');return;}
+  // rangos referenciales adulto (Jackson Menaldi 1992)
+  const r = sexo==='Masculino' ? {lo:100,hi:165,prom:'~138 Hz (Koishi 2003)'} : {lo:190,hi:262,prom:'~209 Hz (Koishi 2003)'};
+  if(hz<r.lo) flag(box,'warn',`F0 bajo el rango referencial (${hz} Hz)`,`Esperado ${sexo==='Masculino'?'hombre':'mujer'}: ${r.lo}–${r.hi} Hz · promedio ${r.prom}`);
+  else if(hz>r.hi) flag(box,'warn',`F0 sobre el rango referencial (${hz} Hz)`,`Esperado ${sexo==='Masculino'?'hombre':'mujer'}: ${r.lo}–${r.hi} Hz · promedio ${r.prom}`);
+  else flag(box,'ok',`F0 dentro del rango referencial (${hz} Hz)`,`Esperado ${sexo==='Masculino'?'hombre':'mujer'}: ${r.lo}–${r.hi} Hz (Jackson Menaldi, 1992)`);
+}
+function evalSZ(){
+  const box=$('#flag_sz');if(!box)return;
+  const s=parseFloat($('input[name="pv_s"]').value);
+  const e=parseFloat($('input[name="pv_e"]').value);
+  const field=$('input[name="pv_sz"]');
+  let idx=parseFloat(field.value);
+  if(!isNaN(s)&&!isNaN(e)&&e>0){idx=s/e;field.value=idx.toFixed(2);}
+  if(isNaN(idx)){box.innerHTML='';return;}
+  if(idx>=1.2) flag(box,'bad',`Índice ${idx.toFixed(2)} — sugiere patología laríngea`,'Farías (2007): patología laríngea si S/Z ≥ 1,2. Normal ≈ 1 o ligeramente superior.');
+  else if(idx>=1.1) flag(box,'warn',`Índice ${idx.toFixed(2)} — levemente aumentado`,'Cociente 1,1 corresponde a severidad leve (Farías).');
+  else flag(box,'ok',`Índice ${idx.toFixed(2)} — dentro de lo esperado`,'Valor normal ≈ 1 o ligeramente superior.');
+}
+function evalTMF(){
+  const box=$('#flag_tmf');if(!box)return;
+  const t=parseFloat($('input[name="pv_tmf"]').value);
+  const sexo=getSexo();
+  if(isNaN(t)){box.innerHTML='';return;}
+  if(t<10){flag(box,'bad',`TMF ${t} s — patológico`,'Casado, Pérez y Adrián: valores < 10 s se consideran patológicos (causa respiratoria o laríngea).');return;}
+  const r = sexo==='Femenino' ? {lo:15,hi:25} : {lo:25,hi:35}; // Farías 2010 (default hombre)
+  if(t<r.lo) flag(box,'warn',`TMF ${t} s — bajo el rango normal`,`Farías (2010): ${sexo==='Femenino'?'mujeres':'hombres'} ${r.lo}–${r.hi} s.`);
+  else if(t>r.hi) flag(box,'ok',`TMF ${t} s — sobre el promedio`,`Farías (2010): ${sexo==='Femenino'?'mujeres':'hombres'} ${r.lo}–${r.hi} s.`);
+  else flag(box,'ok',`TMF ${t} s — dentro del rango normal`,`Farías (2010): ${sexo==='Femenino'?'mujeres':'hombres'} ${r.lo}–${r.hi} s.`);
+}
+function evalJitter(){
+  const box=$('#flag_jitter');if(!box)return;
+  const v=parseFloat($('input[name="pr_jitter_local"]').value);
+  if(isNaN(v)){box.innerHTML='';return;}
+  if(v<=1.04) flag(box,'ok',`Jitter local ${v}% — dentro del rango`,'Umbral de referencia en Praat: jitter (local) ≤ 1,04 % (Teixeira et al., 2013).');
+  else if(v<=2) flag(box,'warn',`Jitter local ${v}% — levemente aumentado`,'Sobre el umbral de 1,04 %. Sugiere irregularidad en la frecuencia.');
+  else flag(box,'bad',`Jitter local ${v}% — claramente aumentado`,'Muy por sobre el umbral de 1,04 %. Revisar tipo de señal (NCVS).');
+}
+function evalShimmer(){
+  const box=$('#flag_shimmer');if(!box)return;
+  const v=parseFloat($('input[name="pr_shimmer_local"]').value);
+  if(isNaN(v)){box.innerHTML='';return;}
+  if(v<=3.81) flag(box,'ok',`Shimmer local ${v}% — dentro del rango`,'Umbral de referencia en Praat: shimmer (local) ≤ 3,81 % (Teixeira et al., 2013).');
+  else if(v<=6) flag(box,'warn',`Shimmer local ${v}% — levemente aumentado`,'Sobre el umbral de 3,81 %. Sugiere irregularidad en la amplitud.');
+  else flag(box,'bad',`Shimmer local ${v}% — claramente aumentado`,'Muy por sobre el umbral de 3,81 %. Revisar tipo de señal (NCVS).');
+}
+function evalHNR(){
+  const box=$('#flag_hnr');if(!box)return;
+  const v=parseFloat($('input[name="pr_hnr"]').value);
+  if(isNaN(v)){box.innerHTML='';return;}
+  if(v>=20) flag(box,'ok',`HNR ${v} dB — dentro del rango`,'Vocal sostenida normal ≈ ≥ 20 dB. A mayor HNR, menor componente de ruido.');
+  else if(v>=12) flag(box,'warn',`HNR ${v} dB — reducido`,'Por debajo de ~20 dB. Mayor proporción de ruido en la señal.');
+  else flag(box,'bad',`HNR ${v} dB — muy reducido`,'Ruido marcadamente aumentado respecto del componente armónico.');
+}
+function attachNormative(){
+  const bind=(name,fn)=>{const el=$(`input[name="${name}"]`);if(el){el.addEventListener('input',fn);el.addEventListener('change',fn);}};
+  bind('pv_tmh_hz',evalF0);
+  $$('input[name="id_sexo"]').forEach(r=>r.addEventListener('change',()=>{evalF0();evalTMF();}));
+  bind('pv_s',evalSZ);bind('pv_e',evalSZ);bind('pv_sz',evalSZ);
+  bind('pv_tmf',evalTMF);
+  bind('pr_jitter_local',evalJitter);bind('pr_shimmer_local',evalShimmer);bind('pr_hnr',evalHNR);
+  bind('pv_tmf',evalDSI);bind('pr_f0_max',evalDSI);bind('pr_ilow',evalDSI);bind('pr_jitter_local',evalDSI);
+}
+
+/* ============================================================
+   PERSISTENCIA (localStorage por correo)
+   ============================================================ */
+function storeKey(){return 'vozfichas::'+CURRENT_EMAIL;}
+function loadAll(){try{return JSON.parse(localStorage.getItem(storeKey()))||[];}catch(e){return [];}}
+function saveAll(arr){localStorage.setItem(storeKey(),JSON.stringify(arr));}
+
+function collectForm(){
+  const data={};
+  $$('#formwrap [name]').forEach(el=>{
+    if(el.type==='radio'){if(el.checked)data[el.name]=el.value;}
+    else if(el.type==='checkbox'){data[el.name]=el.checked;}
+    else{data[el.name]=el.value;}
+  });
+  return data;
+}
+function applyForm(data){
+  // limpiar
+  $$('#formwrap [name]').forEach(el=>{
+    if(el.type==='radio'||el.type==='checkbox')el.checked=false; else el.value='';
+  });
+  Object.entries(data||{}).forEach(([k,v])=>{
+    const els=$$(`#formwrap [name="${CSS.escape(k)}"]`);
+    if(!els.length)return;
+    if(els[0].type==='radio'){const m=els.find(e=>e.value===v);if(m)m.checked=true;}
+    else if(els[0].type==='checkbox'){els[0].checked=!!v;}
+    else els[0].value=v;
+  });
+  computeVHI();computeRQOL();evalF0();evalSZ();evalTMF();evalJitter();evalShimmer();evalHNR();evalDSI();
+}
+function clearForm(){applyForm({});CURRENT_ID=null;renderList();window.scrollTo({top:0,behavior:'smooth'});}
+
+function currentName(){
+  const n=$('input[name="id_nombre"]').value.trim();
+  return n||'(Sin nombre)';
+}
+function saveFicha(){
+  const arr=loadAll();
+  const data=collectForm();
+  const now=Date.now();
+  if(CURRENT_ID){
+    const f=arr.find(x=>x.id===CURRENT_ID);
+    if(f){f.data=data;f.nombre=currentName();f.updatedAt=now;}
+  }else{
+    CURRENT_ID=uid();
+    arr.unshift({id:CURRENT_ID,nombre:currentName(),createdAt:now,updatedAt:now,data});
+  }
+  saveAll(arr);renderList();toast('Ficha guardada');
+}
+function openFicha(id){
+  const f=loadAll().find(x=>x.id===id);if(!f)return;
+  CURRENT_ID=id;applyForm(f.data);renderList();window.scrollTo({top:0,behavior:'smooth'});
+}
+function deleteFicha(id){
+  if(!confirm('¿Eliminar esta ficha de forma permanente?'))return;
+  saveAll(loadAll().filter(x=>x.id!==id));
+  if(CURRENT_ID===id){CURRENT_ID=null;applyForm({});}
+  renderList();toast('Ficha eliminada');
+}
+function renderList(){
+  const arr=loadAll();
+  $('#fichaCount').textContent=arr.length;
+  const list=$('#fichaList'),empty=$('#fichaEmpty');
+  empty.classList.toggle('hidden',arr.length>0);
+  list.innerHTML=arr.map(f=>`<li>
+    <div class="ficha-item ${f.id===CURRENT_ID?'active':''}" data-open="${f.id}">
+      <span class="nm">${esc(f.nombre)}</span>
+      <span class="mt">${fmtDate(f.updatedAt)} · <a href="#" data-del="${f.id}" style="color:var(--rust)">eliminar</a></span>
+    </div></li>`).join('');
+  $$('#fichaList [data-open]').forEach(el=>el.addEventListener('click',e=>{
+    if(e.target.dataset.del)return;openFicha(el.dataset.open);
+  }));
+  $$('#fichaList [data-del]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();deleteFicha(a.dataset.del);}));
+}
+
+/* ============================================================
+   RESPALDO (export / import JSON)
+   ============================================================ */
+function exportBackup(){
+  const blob=new Blob([JSON.stringify({email:CURRENT_EMAIL,exported:Date.now(),fichas:loadAll()},null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='respaldo-fichas-voz-'+new Date().toISOString().slice(0,10)+'.json';a.click();
+  toast('Respaldo descargado');
+}
+function importBackup(file){
+  const fr=new FileReader();
+  fr.onload=()=>{
+    try{
+      const data=JSON.parse(fr.result);
+      const incoming=Array.isArray(data)?data:data.fichas;
+      if(!Array.isArray(incoming))throw 0;
+      const cur=loadAll();
+      const ids=new Set(cur.map(f=>f.id));
+      let added=0;
+      incoming.forEach(f=>{if(f&&f.id&&!ids.has(f.id)){cur.push(f);added++;}});
+      cur.sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));
+      saveAll(cur);renderList();toast(`Respaldo abierto · ${added} ficha(s) añadida(s)`);
+    }catch(e){toast('Archivo de respaldo no válido');}
+  };
+  fr.readAsText(file);
+}
+
+/* ============================================================
+   DATOS NORMATIVOS (modal)
+   ============================================================ */
+function openRef(){
+  const m=document.createElement('div');m.className='modal-bg';
+  m.innerHTML=`<div class="modal">
+    <div class="modal-head"><h2>Datos normativos de la voz</h2><button class="btn sm" id="closeRef">Cerrar</button></div>
+    <div class="modal-body">${REF_HTML}</div></div>`;
+  document.body.appendChild(m);
+  m.addEventListener('click',e=>{if(e.target===m)m.remove();});
+  $('#closeRef',m).addEventListener('click',()=>m.remove());
+}
+const REF_HTML=`
+<table class="reftable"><caption>Frecuencia fundamental hablada (F0) — adultos</caption>
+<tr><th>Referencia</th><th>Hombres (Hz)</th><th>Mujeres (Hz)</th></tr>
+<tr><td>Jackson Menaldi (1992)</td><td>100 – 165</td><td>190 – 262</td></tr>
+<tr><td>Koishi et al. (2003) promedio</td><td>138,8</td><td>209,3</td></tr>
+<tr><td>Casado, Izquierdo y Pérez (3ª edad)</td><td>↑ hasta ~140</td><td>↓ hasta ~190</td></tr></table>
+<div class="refsrc">Niños/niñas: F0 similar ~240 Hz; en pubertad hombres descienden a ~110 Hz.</div>
+
+<table class="reftable"><caption>Tiempo máximo de fonación (TMF)</caption>
+<tr><th>Grupo</th><th>Hombres</th><th>Mujeres</th></tr>
+<tr><td>Adultos (media)</td><td>25,9 s</td><td>21,3 s</td></tr>
+<tr><td>&gt; 65 años</td><td>14,7 s</td><td>13,5 s</td></tr>
+<tr><td>Rango normal (Farías 2010)</td><td>25 – 35 s</td><td>15 – 25 s</td></tr>
+<tr><td>Patológico</td><td colspan="2">&lt; 10 s (Casado, Pérez y Adrián)</td></tr></table>
+<div class="refsrc">Niños: TMF aproximado 10 s, varía según edad (Wilson).</div>
+
+<table class="reftable"><caption>Índice S/Z – S/E</caption>
+<tr><th>Criterio</th><th>Valor</th></tr>
+<tr><td>Normal</td><td>≈ 1 o ligeramente superior</td></tr>
+<tr><td>Normalidad (Tapia y Cobeta)</td><td>1,4 – 1,5</td></tr>
+<tr><td>Patología laríngea (Farías 2007)</td><td>≥ 1,2</td></tr>
+<tr><td>Índice s/e normal (Schvartz 1994)</td><td>1,6</td></tr></table>
+
+<table class="reftable"><caption>Intensidad de la voz (conversación)</caption>
+<tr><th>Referencia</th><th>Valor</th></tr>
+<tr><td>Conversación normal (Casado, Izquierdo y Pérez)</td><td>75 – 80 dB (DS 4,5)</td></tr>
+<tr><td>Koishi et al. (2003) habitual</td><td>63,46 dB</td></tr>
+<tr><td>Koishi et al. (2003) voz elevada</td><td>72,55 dB</td></tr></table>
+<div class="refsrc">Medir a 20 cm de la boca, idealmente en cámara sonoamortiguada.</div>
+
+<table class="reftable"><caption>Clasificación de las voces (extensión fisiológica) — Jackson Menaldi, 2002</caption>
+<tr><th>Tipo</th><th>F0 (Hz)</th><th>Extensión (Hz)</th></tr>
+<tr><td>Bajo</td><td>98 – 110</td><td>65 – 349 (do1–fa3)</td></tr>
+<tr><td>Barítono</td><td>117 – 133</td><td>83 – 440 (mi1–la3)</td></tr>
+<tr><td>Tenor</td><td>147 – 165</td><td>98 – 523 (sol1–do4)</td></tr>
+<tr><td>Contralto</td><td>196 – 226</td><td>131 – 784 (do2–sol4)</td></tr>
+<tr><td>Mezzosoprano</td><td>210 – 226</td><td>165 – 880 (mi2–la4)</td></tr>
+<tr><td>Soprano</td><td>244 – 262</td><td>196 – 1175 (sol2–mi5)</td></tr></table>
+
+<table class="reftable"><caption>Grados de severidad según valoración perceptual — Farías (2007)</caption>
+<tr><th>Parámetro</th><th>Leve</th><th>Moderado</th><th>Severo</th></tr>
+<tr><td>TMF</td><td>10–15 s</td><td>~10 s</td><td>&lt; 10 s</td></tr>
+<tr><td>Relación S/Z</td><td>1 o ~1,1</td><td>1,2 (1,5 s/a–e)</td><td>&gt; 1,2 o &lt; 1</td></tr>
+<tr><td>F0</td><td>Adecuada / desplazada por momentos</td><td>Desplazada 1–2 tonos</td><td>Desplazada &gt; 2 tonos</td></tr>
+<tr><td>Intensidad</td><td>Regulación conservada</td><td>Se regula con dificultad</td><td>Pérdida en pianos/fortes</td></tr></table>
+
+<table class="reftable"><caption>VHI — interpretación (Jacobson et al., 1997)</caption>
+<tr><th>Puntaje total</th><th>Discapacidad</th></tr>
+<tr><td>&lt; 31</td><td>Leve</td></tr>
+<tr><td>31 – 60</td><td>Moderada</td></tr>
+<tr><td>61 – 90</td><td>Severa</td></tr>
+<tr><td>91 – 120</td><td>Grave</td></tr></table>
+<div class="refsrc">Por subescala (máx 40): leve &lt; 20 · moderada 21–30 · severa &gt; 30.</div>
+
+<table class="reftable"><caption>V-RQOL — interpretación (Hogikyan & Sethuraman, 1999)</caption>
+<tr><th>Puntaje estándar</th><th>Calidad de vida</th></tr>
+<tr><td>100</td><td>Excelente</td></tr>
+<tr><td>75</td><td>Regular a buena</td></tr>
+<tr><td>50</td><td>Baja a regular</td></tr>
+<tr><td>25</td><td>Baja</td></tr>
+<tr><td>0</td><td>Lo peor posible</td></tr></table>
+<div class="refsrc">Mayor puntaje estándar indica mejor calidad de vida relacionada con la voz.</div>
+
+<table class="reftable"><caption>Análisis acústico en Praat — umbrales de referencia</caption>
+<tr><th>Parámetro</th><th>Referencia (vocal sostenida)</th></tr>
+<tr><td>Jitter (local)</td><td>≤ 1,04 %</td></tr>
+<tr><td>Shimmer (local)</td><td>≤ 3,81 %</td></tr>
+<tr><td>Shimmer (local, dB)</td><td>≤ 0,35 dB</td></tr>
+<tr><td>HNR (relación armónico–ruido)</td><td>≈ ≥ 20 dB</td></tr></table>
+<div class="refsrc">Umbrales de uso frecuente en análisis acústico con Praat (Teixeira, Oliveira &amp; Lopes, 2013). A mayor HNR, menor ruido.</div>
+
+<table class="reftable"><caption>Perturbación de la frecuencia (Jitter) — Casper (1983)</caption>
+<tr><th>Grupo</th><th>Jitter /ee/</th><th>Jitter /oo/</th></tr>
+<tr><td>Hombres 20–29</td><td>0,78</td><td>0,72</td></tr>
+<tr><td>Hombres 40–49</td><td>0,99</td><td>0,87</td></tr>
+<tr><td>Hombres 60–69</td><td>0,91</td><td>0,87</td></tr>
+<tr><td>Mujeres 20–29</td><td>0,55</td><td>0,56</td></tr>
+<tr><td>Mujeres 40–49</td><td>0,63</td><td>0,61</td></tr>
+<tr><td>Mujeres 60–69</td><td>0,66</td><td>0,70</td></tr></table>
+
+<table class="reftable"><caption>Perturbación de la amplitud (Shimmer) — promedios</caption>
+<tr><th>Vocal</th><th>Hombres</th><th>Mujeres</th></tr>
+<tr><td>/ah/</td><td>0,47</td><td>0,33</td></tr>
+<tr><td>/ee/</td><td>0,37</td><td>0,23</td></tr>
+<tr><td>/oo/</td><td>0,33</td><td>0,19</td></tr>
+<tr><td>Promedio</td><td>0,33</td><td>0,25</td></tr></table>
+<div class="refsrc">Colton, Casper y Leonard (2011), «Understanding Voice Problems», 4ª ed.</div>
+
+<table class="reftable"><caption>Formantes vocálicos de referencia (Hz) — Aronson et al. (2001), español rioplatense</caption>
+<tr><th>Formante</th><th>Sexo</th><th>i</th><th>e</th><th>a</th><th>o</th><th>u</th></tr>
+<tr><td>F1</td><td>Fem</td><td>330</td><td>454</td><td>980</td><td>546</td><td>382</td></tr>
+<tr><td>F1</td><td>Mas</td><td>290</td><td>430</td><td>830</td><td>510</td><td>335</td></tr>
+<tr><td>F2</td><td>Fem</td><td>2765</td><td>2500</td><td>1553</td><td>934</td><td>740</td></tr>
+<tr><td>F2</td><td>Mas</td><td>2295</td><td>2120</td><td>1350</td><td>860</td><td>720</td></tr>
+<tr><td>F3</td><td>Fem</td><td>3740</td><td>3130</td><td>2890</td><td>2966</td><td>2760</td></tr>
+<tr><td>F3</td><td>Mas</td><td>2915</td><td>2628</td><td>2450</td><td>2480</td><td>2380</td></tr></table>
+
+<table class="reftable"><caption>Clasificación del tipo de voz para su análisis (NCVS)</caption>
+<tr><th>Tipo</th><th>Señal</th><th>Método</th></tr>
+<tr><td>Tipo I</td><td>Suficiente periodicidad</td><td>Parámetros de perturbación (jitter, shimmer, HNR)</td></tr>
+<tr><td>Tipo II</td><td>Aperiodicidad, subarmónicos, roturas</td><td>Escala perceptual + espectrograma</td></tr>
+<tr><td>Tipo III</td><td>Voces caóticas</td><td>Perceptual + otros (Lyapunov, dimensión fractal)</td></tr></table>
+<div class="refsrc">National Center for Voice and Speech. En voces Tipo II y III, jitter/shimmer/HNR pierden validez.</div>
+`;
+
+/* ============================================================
+   LOGIN + ARRANQUE
+   ============================================================ */
+/* ============================================================
+   PRO · Branding · Seguimiento · DSI · Exportación
+   ============================================================ */
+function num(v){const n=parseFloat(v);return isNaN(n)?null:n;}
+
+/* --- Mi consulta (branding) --- */
+function brandKey(){return 'vozbrand::'+CURRENT_EMAIL;}
+function loadBrand(){try{return JSON.parse(localStorage.getItem(brandKey()))||{};}catch(e){return{};}}
+function applyBrand(){
+  const b=loadBrand();const el=$('#brandHeader');if(!el)return;
+  if(b.name||b.clinic||b.logo){
+    el.innerHTML=`${b.logo?`<img src="${b.logo}" alt="logo">`:''}<div>${b.clinic?`<b>${esc(b.clinic)}</b>`:''}${b.name?`<span>${esc(b.name)}</span>`:''}</div>`;
+    el.classList.remove('empty');
+  }else{el.innerHTML='';el.classList.add('empty');}
+}
+function openBrand(){
+  const b=loadBrand();
+  const m=document.createElement('div');m.className='modal-bg';
+  m.innerHTML=`<div class="modal" style="max-width:480px"><div class="modal-head"><h2>Mi consulta</h2><button class="btn sm" data-x>Cerrar</button></div>
+  <div class="modal-body">
+    <p class="help">Estos datos aparecen en el encabezado de la ficha y en el PDF que exportes.</p>
+    <div class="modal-field"><label>Profesional</label><input class="txt" id="b_name" value="${esc(b.name||'')}" placeholder="Fonoaudiólogo/a"></div>
+    <div class="modal-field"><label>Consulta / institución</label><input class="txt" id="b_clinic" value="${esc(b.clinic||'')}" placeholder="Nombre de la consulta"></div>
+    <div class="modal-field"><label>Logo (opcional)</label><input type="file" id="b_logo" accept="image/*"></div>
+    <div id="b_logoprev">${b.logo?`<div class="modal-field"><img src="${b.logo}" style="height:50px;border-radius:8px;vertical-align:middle"> <button class="btn tiny ghost" id="b_rmlogo">Quitar logo</button></div>`:''}</div>
+    <button class="btn block" id="b_save">Guardar</button>
+  </div></div>`;
+  document.body.appendChild(m);
+  let logoData=b.logo||null;
+  const close=()=>m.remove();
+  m.addEventListener('click',e=>{if(e.target===m||e.target.hasAttribute('data-x'))close();});
+  const rm=$('#b_rmlogo',m); if(rm) rm.addEventListener('click',()=>{logoData=null;$('#b_logoprev',m).innerHTML='<div class="refnote">Logo se quitará al guardar.</div>';});
+  $('#b_logo',m).addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const fr=new FileReader();fr.onload=()=>{logoData=fr.result;$('#b_logoprev',m).innerHTML=`<div class="modal-field"><img src="${logoData}" style="height:50px;border-radius:8px"></div>`;};fr.readAsDataURL(f);});
+  $('#b_save',m).addEventListener('click',()=>{
+    localStorage.setItem(brandKey(),JSON.stringify({name:$('#b_name',m).value.trim(),clinic:$('#b_clinic',m).value.trim(),logo:logoData}));
+    applyBrand();close();toast('Datos de la consulta guardados');
+  });
+}
+
+/* --- Métricas a partir de una ficha guardada --- */
+function metricsFrom(d){
+  d=d||{};
+  let vhi=0,vc=0;['F','P','E'].forEach(g=>{for(let i=0;i<10;i++){const v=d['vhi_'+g+'_'+i];if(v!==undefined&&v!==''){vhi+=+v;vc++;}}});
+  let rq=0,rc=0;for(let i=0;i<10;i++){const v=d['rqol_'+i];if(v!==undefined&&v!==''){rq+=+v;rc++;}}
+  const f0p=num(d.pr_f0_media);
+  return {
+    vhi: vc===30?vhi:null,
+    rqol: rc===10?+(100-((rq-10)/40)*100).toFixed(1):null,
+    f0: f0p!==null?f0p:num(d.pv_tmh_hz),
+    tmf: num(d.pv_tmf),
+    jit: num(d.pr_jitter_local),
+    shi: num(d.pr_shimmer_local),
+    hnr: num(d.pr_hnr)
+  };
+}
+function fichaDate(f){return (f.data&&f.data.ev_fecha)?f.data.ev_fecha:new Date(f.createdAt||f.updatedAt||Date.now()).toISOString().slice(0,10);}
+
+/* --- Evolución del paciente --- */
+const EVO_METRICS=[
+  {k:'vhi',label:'VHI total',dir:'down'},{k:'rqol',label:'V-RQOL',dir:'up'},
+  {k:'f0',label:'F0 (Hz)',dir:'none'},{k:'tmf',label:'TMF (s)',dir:'up'},
+  {k:'jit',label:'Jitter (%)',dir:'down'},{k:'shi',label:'Shimmer (%)',dir:'down'},{k:'hnr',label:'HNR (dB)',dir:'up'}
+];
+function openEvo(){
+  const all=loadAll();const groups={};
+  all.forEach(f=>{const nm=(f.nombre||'').trim();if(!nm||nm==='(Sin nombre)')return;(groups[nm]=groups[nm]||[]).push(f);});
+  const names=Object.keys(groups).sort();
+  const m=document.createElement('div');m.className='modal-bg';
+  m.innerHTML=`<div class="modal"><div class="modal-head"><h2>Evolución del paciente</h2><button class="btn sm" data-x>Cerrar</button></div><div class="modal-body" id="evoBody"></div></div>`;
+  document.body.appendChild(m);
+  m.addEventListener('click',e=>{if(e.target===m||e.target.hasAttribute('data-x'))m.remove();});
+  const body=$('#evoBody',m);
+  if(!names.length){body.innerHTML='<p class="help">Aún no hay pacientes con fichas guardadas. Guarda al menos una evaluación con nombre para ver su evolución.</p>';return;}
+  body.innerHTML=`<div class="modal-field"><label>Paciente</label><select class="txt" id="evoPatient">${names.map(n=>`<option>${esc(n)}</option>`).join('')}</select></div><div class="evo-metric" id="evoMetricBtns"></div><div id="evoOut"></div>`;
+  let metric='vhi';
+  const draw=()=>{
+    const nm=$('#evoPatient',m).value;
+    const fichas=groups[nm].slice().sort((a,b)=>fichaDate(a).localeCompare(fichaDate(b)));
+    const rows=fichas.map(f=>({date:fichaDate(f),mm:metricsFrom(f.data)}));
+    const mdef=EVO_METRICS.find(x=>x.k===metric);
+    const series=rows.map(r=>({x:r.date,y:r.mm[metric]}));
+    $('#evoOut',m).innerHTML=`<div class="evo-chart">${sparkline(series,mdef)}</div>${evoTable(rows)}`;
+  };
+  $('#evoMetricBtns',m).innerHTML=EVO_METRICS.map(x=>`<label class="rbtn"><input type="radio" name="evom" value="${x.k}" ${x.k===metric?'checked':''}><span>${x.label}</span></label>`).join('');
+  $$('#evoMetricBtns input',m).forEach(r=>r.addEventListener('change',()=>{metric=r.value;draw();}));
+  $('#evoPatient',m).addEventListener('change',draw);
+  draw();
+}
+function evoTable(rows){
+  const c=v=>(v===null||v===undefined)?'—':v;
+  return `<table class="reftable"><caption>Evaluaciones (${rows.length})</caption>
+  <tr><th>Fecha</th><th>VHI</th><th>V-RQOL</th><th>F0</th><th>TMF</th><th>Jitter</th><th>Shimmer</th><th>HNR</th></tr>
+  ${rows.map(r=>`<tr><td>${esc(r.date)}</td><td>${c(r.mm.vhi)}</td><td>${c(r.mm.rqol)}</td><td>${c(r.mm.f0)}</td><td>${c(r.mm.tmf)}</td><td>${c(r.mm.jit)}</td><td>${c(r.mm.shi)}</td><td>${c(r.mm.hnr)}</td></tr>`).join('')}</table>`;
+}
+function sparkline(series,mdef){
+  const pts=series.map((s,i)=>({i,y:s.y})).filter(p=>p.y!==null&&p.y!==undefined&&!isNaN(p.y));
+  if(!pts.length) return `<p class="help">Sin datos de «${mdef.label}» en estas evaluaciones.</p>`;
+  const W=620,H=210,pad=40,n=series.length;
+  const ys=pts.map(p=>p.y);let mn=Math.min(...ys),mx=Math.max(...ys);if(mn===mx){mn-=1;mx+=1;}
+  const X=i=> n<=1?W/2 : pad+(i*(W-2*pad)/(n-1));
+  const Y=v=> H-pad-((v-mn)/(mx-mn))*(H-2*pad);
+  const line=pts.map((p,k)=>`${k?'L':'M'}${X(p.i).toFixed(1)},${Y(p.y).toFixed(1)}`).join(' ');
+  const dots=pts.map(p=>`<circle cx="${X(p.i).toFixed(1)}" cy="${Y(p.y).toFixed(1)}" r="4" fill="#0f3d3e"></circle><text x="${X(p.i).toFixed(1)}" y="${(Y(p.y)-9).toFixed(1)}" font-size="11" text-anchor="middle" fill="#13201f">${p.y}</text>`).join('');
+  const xlabels=series.map((s,i)=>`<text x="${X(i).toFixed(1)}" y="${H-12}" font-size="10" text-anchor="middle" fill="#6b7572">${esc((s.x||'').slice(5))}</text>`).join('');
+  const arrow=mdef.dir==='up'?'↑ mejor':mdef.dir==='down'?'↓ mejor':'';
+  return `<div style="font-size:12px;color:#6b7572;margin-bottom:4px"><b style="color:#0f3d3e;font-family:var(--serif);font-size:14px">${mdef.label}</b>${arrow?' · '+arrow:''}</div>
+  <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto">
+    <line x1="${pad}" y1="${H-pad}" x2="${W-pad}" y2="${H-pad}" stroke="#d7d0bf"></line>
+    <line x1="${pad}" y1="${pad-12}" x2="${pad}" y2="${H-pad}" stroke="#d7d0bf"></line>
+    <text x="${pad-6}" y="${(Y(mx)+3).toFixed(1)}" font-size="10" text-anchor="end" fill="#6b7572">${(+mx).toFixed(1)}</text>
+    <text x="${pad-6}" y="${(Y(mn)+3).toFixed(1)}" font-size="10" text-anchor="end" fill="#6b7572">${(+mn).toFixed(1)}</text>
+    <path d="${line}" fill="none" stroke="#0f3d3e" stroke-width="2.5"></path>${dots}${xlabels}
+  </svg>`;
+}
+
+/* --- Nueva evaluación del mismo paciente --- */
+function cloneForPatient(){
+  const data=collectForm();
+  if(!(data.id_nombre||'').trim()){toast('Primero abre o crea una ficha con el nombre del paciente');return;}
+  const keep={};Object.keys(data).forEach(k=>{if(k.startsWith('id_')||k.startsWith('an_'))keep[k]=data[k];});
+  keep['ev_fecha']=new Date().toISOString().slice(0,10);
+  CURRENT_ID=null;applyForm(keep);renderList();window.scrollTo({top:0,behavior:'smooth'});
+  toast('Nueva evaluación de '+keep.id_nombre+' — revisa y guarda');
+}
+
+/* --- Exportar CSV de métricas --- */
+function exportCSV(){
+  const all=loadAll();if(!all.length){toast('No hay fichas para exportar');return;}
+  const head=['Paciente','Fecha','VHI_total','VRQOL_total','F0_Hz','TMF_s','Jitter_pct','Shimmer_pct','HNR_dB'];
+  const g=v=>(v===null||v===undefined)?'':v;
+  const rows=all.map(f=>{const m=metricsFrom(f.data);return [f.nombre,fichaDate(f),g(m.vhi),g(m.rqol),g(m.f0),g(m.tmf),g(m.jit),g(m.shi),g(m.hnr)].map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',');});
+  const csv=head.join(',')+'\n'+rows.join('\n');
+  const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='metricas-voz-'+new Date().toISOString().slice(0,10)+'.csv';a.click();
+  toast('CSV exportado');
+}
+
+/* --- DSI (Wuyts et al., 2000) --- */
+function evalDSI(){
+  const box=$('#flag_dsi');if(!box)return;
+  const mpt=num($('input[name="pv_tmf"]')?$('input[name="pv_tmf"]').value:'');
+  const f0h=num($('input[name="pr_f0_max"]')?$('input[name="pr_f0_max"]').value:'');
+  const ilow=num($('input[name="pr_ilow"]')?$('input[name="pr_ilow"]').value:'');
+  const jit=num($('input[name="pr_jitter_local"]')?$('input[name="pr_jitter_local"]').value:'');
+  if([mpt,f0h,ilow,jit].some(v=>v===null)){box.innerHTML='<div class="refnote">Requiere TMF (sección 9), F0 máxima, intensidad mínima (I-low) y jitter local.</div>';return;}
+  const dsi=0.13*mpt+0.0053*f0h-0.26*ilow-1.18*jit+12.4;
+  let cls,txt;
+  if(dsi>=1.6){cls='ok';txt='dentro de límites normales';}
+  else if(dsi>=-1.2){cls='warn';txt='disfonía leve a moderada';}
+  else{cls='bad';txt='disfonía marcada';}
+  flag(box,cls,`DSI = ${dsi.toFixed(1)} — ${txt}`,'Wuyts et al. (2000): +5 ≈ voz normal, −5 ≈ disfonía severa. Los puntos de corte varían según la población.');
+}
+
+// ---------- Supabase / Autenticación + licencia ----------
+const SUPA_URL='https://whlypdltlibappffcutp.supabase.co';
+const SUPA_ANON='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndobHlwZGx0bGliYXBwZmZjdXRwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA0ODAxNzIsImV4cCI6MjA5NjA1NjE3Mn0.snc29iw8F6Q62iYZQcK-82scpiQ3XDpIW7r1AwhqTQo';
+const supa = window.supabase.createClient(SUPA_URL, SUPA_ANON);
+
+function showAuthView(){ $('#authView').classList.remove('hidden'); $('#blockedView').classList.add('hidden'); }
+function showBlocked(email, reason){
+  $('#authView').classList.add('hidden');
+  $('#blockedView').classList.remove('hidden');
+  $('#blockedEmail').textContent = email;
+  $('#blockedMsg').textContent = reason==='expired'
+    ? 'Tu suscripción venció. Renuévala para volver a usar la herramienta.'
+    : 'Tu cuenta no tiene una suscripción activa en este momento.';
+}
+function setAuthMsg(t, cls){ const m=$('#authMsg'); if(!m)return; m.textContent=t||''; m.className='authmsg'+(cls?' '+cls:''); }
+
+async function checkLicense(email){
+  try{
+    const { data, error } = await supa.from('licenses')
+      .select('active,expires_at').eq('email', email.toLowerCase()).maybeSingle();
+    if(error) return {ok:false, reason:'error'};
+    if(!data) return {ok:false, reason:'none'};
+    const notExpired = !data.expires_at || new Date(data.expires_at) > new Date();
+    if(data.active && notExpired) return {ok:true};
+    return {ok:false, reason:(data.expires_at && !notExpired) ? 'expired' : 'none'};
+  }catch(e){ return {ok:false, reason:'error'}; }
+}
+
+async function gateAfterAuth(){
+  const { data:{ user } } = await supa.auth.getUser();
+  if(!user){ showAuthView(); return; }
+  const email = user.email;
+  const lic = await checkLicense(email);
+  if(lic.ok) enterApp(email);
+  else showBlocked(email, lic.reason);
+}
+
+function enterApp(email){
+  CURRENT_EMAIL = email.trim().toLowerCase();
+  $('#whoEmail').textContent = CURRENT_EMAIL;
+  $('#login').classList.add('hidden');
+  $('#app').classList.remove('hidden');
+  renderForm(); renderList(); applyBrand();
+}
+
+async function logout(){
+  try{ await supa.auth.signOut(); }catch(e){}
+  CURRENT_EMAIL=null; CURRENT_ID=null;
+  $('#app').classList.add('hidden');
+  $('#login').classList.remove('hidden');
+  showAuthView();
+  const p=$('#password'); if(p) p.value='';
+}
+
+async function doLogin(){
+  const email=$('#email').value.trim(); const pass=$('#password').value;
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ setAuthMsg('Ingresa un correo válido','err'); return; }
+  if(!pass){ setAuthMsg('Ingresa tu contraseña','err'); return; }
+  setAuthMsg('Entrando…');
+  const { error } = await supa.auth.signInWithPassword({ email, password: pass });
+  if(error){ setAuthMsg('Correo o contraseña incorrectos.','err'); return; }
+  setAuthMsg(''); gateAfterAuth();
+}
+
+async function doSignup(){
+  const email=$('#email').value.trim(); const pass=$('#password').value;
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ setAuthMsg('Ingresa un correo válido','err'); return; }
+  if((pass||'').length<6){ setAuthMsg('La contraseña debe tener al menos 6 caracteres','err'); return; }
+  setAuthMsg('Creando cuenta…');
+  const { data, error } = await supa.auth.signUp({ email, password: pass });
+  if(error){ setAuthMsg(error.message||'No se pudo crear la cuenta','err'); return; }
+  if(data.session){ setAuthMsg(''); gateAfterAuth(); }
+  else { setAuthMsg('Cuenta creada. Revisa tu correo para confirmarla y luego inicia sesión.','ok'); }
+}
+
+document.addEventListener('DOMContentLoaded',()=>{
+  $('#enterBtn').addEventListener('click',doLogin);
+  $('#signupBtn').addEventListener('click',doSignup);
+  $('#password').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin();});
+  $('#email').addEventListener('keydown',e=>{if(e.key==='Enter')$('#password').focus();});
+  $('#blockedLogout').addEventListener('click',logout);
+  $('#recheckBtn').addEventListener('click',gateAfterAuth);
+  supa.auth.getSession().then(({data:{session}})=>{ if(session) gateAfterAuth(); else showAuthView(); });
+
+  $('#saveBtn').addEventListener('click',saveFicha);
+  $('#newBtn').addEventListener('click',()=>{if(confirm('¿Crear una ficha nueva en blanco? Guarda primero si tienes cambios.'))clearForm();});
+  $('#logoutBtn').addEventListener('click',logout);
+  $('#pdfBtn').addEventListener('click',()=>{$$('.section').forEach(s=>s.classList.remove('collapsed'));setTimeout(()=>window.print(),120);});
+  $('#bkBtn').addEventListener('click',exportBackup);
+  $('#refBtn').addEventListener('click',openRef);
+  $('#brandBtn').addEventListener('click',openBrand);
+  $('#evoBtn').addEventListener('click',openEvo);
+  $('#cloneBtn').addEventListener('click',cloneForPatient);
+  $('#csvBtn').addEventListener('click',exportCSV);
+  $('#importBtn').addEventListener('click',()=>$('#fileInput').click());
+  $('#fileInput').addEventListener('change',e=>{if(e.target.files[0])importBackup(e.target.files[0]);e.target.value='';});
+
+  // atajos de teclado
+  document.addEventListener('keydown',e=>{
+    if((e.ctrlKey||e.metaKey)&&e.key==='s'){e.preventDefault();if(CURRENT_EMAIL)saveFicha();}
+  });
+});
+</script>
+</body>
+</html>
