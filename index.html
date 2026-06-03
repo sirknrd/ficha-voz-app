@@ -275,7 +275,6 @@ footer.appfoot b{color:var(--teal-2)}
     <div class="brand-row">
       <div class="brand-mark">V</div>
       <div>
-        <div class="sub">Fonoaudiología · USS</div>
         <h1>Evaluación de la Voz</h1>
       </div>
     </div>
@@ -320,6 +319,7 @@ footer.appfoot b{color:var(--teal-2)}
         <button class="btn sm ghost" id="cloneBtn">+ Eval. paciente</button>
         <button class="btn sm ghost" id="newBtn">Nueva</button>
         <button class="btn sm" id="saveBtn">Guardar</button>
+        <button class="btn sm" id="reportBtn">Informe</button>
         <button class="btn sm rust" id="pdfBtn">Exportar PDF</button>
         <button class="btn sm ghost" id="csvBtn">CSV</button>
         <button class="btn sm ghost" id="bkBtn">Respaldo</button>
@@ -1299,6 +1299,101 @@ function cloneForPatient(){
 }
 
 /* --- Exportar CSV de métricas --- */
+/* --- Informe breve para copiar (registro clínico) --- */
+function generateReportText(){
+  const d = collectForm();
+  const L = [];
+  const add=(label,val)=>{ if(val===undefined||val===null||String(val).trim()==='')return; L.push(label?(label+': '+String(val).trim()):String(val).trim()); };
+  const sec=(t)=>{ if(L.length) L.push(''); L.push(t.toUpperCase()); };
+
+  L.push('RESUMEN DE EVALUACIÓN VOCAL');
+  const cab=[];
+  if(d.ev_fecha) cab.push('Fecha: '+d.ev_fecha);
+  if(d.ev_evaluador) cab.push('Evaluador/a: '+d.ev_evaluador);
+  if(cab.length) L.push(cab.join('  ·  '));
+
+  sec('Identificación');
+  add('Nombre', d.id_nombre);
+  const idl=[];
+  if(d.id_edad) idl.push(d.id_edad+' años');
+  if(d.id_sexo) idl.push(d.id_sexo);
+  if(d.id_ocup) idl.push('Ocupación: '+d.id_ocup);
+  if(idl.length) L.push(idl.join(' · '));
+  add('Uso vocal', d.id_uso);
+  add('Motivo de consulta', d.id_motivo);
+
+  const symMap={sv_alteracion:'alteración de la voz',sv_cansancio:'cansancio vocal',sv_perdida:'pérdida de la voz',sv_perdida_agudos:'pérdida de agudos',sv_dolor:'dolor al hablar',sv_ardor:'ardor',sv_carraspeo:'carraspeo',sv_flexib:'pérdida de flexibilidad vocal',sv_mucosidad:'mucosidades',sv_sequedad:'sequedad',sv_tos:'tos',sv_apretada:'sensación de garganta apretada',sv_cuerpo:'sensación de cuerpo extraño',sv_musculares:'dolores musculares',sv_quiebres:'quiebres vocales'};
+  const syms=Object.keys(symMap).filter(k=>d[k]).map(k=>symMap[k]);
+  if(d.sv_otro) syms.push(d.sv_otro);
+  if(syms.length){ sec('Síntomas vocales'); L.push(syms.join(', ')+'.'); }
+  add('Detalle', d.sv_detalle);
+
+  sec('Parámetros vocales');
+  add('Emisión', d.pv_emision);
+  add('Tono', d.pv_tono);
+  if(d.pv_tmh_hz) add('F0 (tono medio hablado)', d.pv_tmh_hz+' Hz'+(d.pv_tmh_nota?(' ('+d.pv_tmh_nota+')'):''));
+  add('Extensión tonal', d.pv_extension);
+  add('Quiebres tonales', d.pv_quiebres);
+  add('Temblor vocal', d.pv_temblor);
+  add('Ataque vocal', d.pv_ataque);
+  if(d.pv_intensidad) add('Intensidad', d.pv_intensidad+' dB'+(d.pv_int_reg?(' ('+d.pv_int_reg+')'):''));
+  add('Índice S/Z', d.pv_sz);
+  if(d.pv_tmf) add('TMF', d.pv_tmf+' s');
+  add('Foco de resonancia', d.pv_foco);
+  const tim=[]; if(d.pv_color)tim.push('color '+d.pv_color); if(d.pv_brillo)tim.push('brillo '+d.pv_brillo); if(d.pv_coloc)tim.push('colocación '+d.pv_coloc);
+  if(tim.length) L.push('Timbre: '+tim.join(', '));
+  const ras=['R','A','S','A','T','I'].map((p,i)=>({p,v:d['pv_rasati_'+i]})).filter(x=>x.v!==undefined&&x.v!=='');
+  if(ras.length) L.push('GRBAS/RASATI: '+ras.map(x=>x.p+x.v).join(' '));
+
+  const ac=[];
+  if(d.pr_f0_media) ac.push('F0 media '+d.pr_f0_media+' Hz');
+  if(d.pr_jitter_local) ac.push('jitter '+d.pr_jitter_local+'%');
+  if(d.pr_shimmer_local) ac.push('shimmer '+d.pr_shimmer_local+'%');
+  if(d.pr_hnr) ac.push('HNR '+d.pr_hnr+' dB');
+  const mpt=parseFloat(d.pv_tmf),f0h=parseFloat(d.pr_f0_max),ilow=parseFloat(d.pr_ilow),jit=parseFloat(d.pr_jitter_local);
+  let dsiLine=null;
+  if(![mpt,f0h,ilow,jit].some(isNaN)){ const dsi=0.13*mpt+0.0053*f0h-0.26*ilow-1.18*jit+12.4; dsiLine='DSI: '+dsi.toFixed(1); }
+  if(ac.length||dsiLine){ sec('Análisis acústico (Praat)'); if(ac.length) L.push(ac.join(' · ')); if(dsiLine) L.push(dsiLine); }
+
+  let vhi=0,vc=0,subs={};
+  ['F','P','E'].forEach(g=>{let s=0,c=0;for(let i=0;i<10;i++){const v=d['vhi_'+g+'_'+i];if(v!==undefined&&v!==''){s+=+v;c++;}}subs[g]={s,c};vhi+=s;vc+=c;});
+  let rq=0,rc=0;for(let i=0;i<10;i++){const v=d['rqol_'+i];if(v!==undefined&&v!==''){rq+=+v;rc++;}}
+  if(vc===30 || rc===10){
+    sec('Cuestionarios');
+    if(vc===30){ const c=vhiCatGlobal(vhi)[0]; L.push('VHI: '+vhi+'/120 ('+c+') — Funcional '+subs.F.s+', Físico '+subs.P.s+', Emocional '+subs.E.s); }
+    if(rc===10){ const std=(100-((rq-10)/40)*100); L.push('V-RQOL: '+std.toFixed(1)+'/100'); }
+  }
+
+  if(d.pv_lar_obs || d.id_obs){ sec('Observaciones'); add('', d.pv_lar_obs); add('', d.id_obs); }
+
+  return L.join('\n').replace(/\n{3,}/g,'\n\n').trim();
+}
+
+function openReport(){
+  const txt = generateReportText();
+  const m=document.createElement('div'); m.className='modal-bg';
+  m.innerHTML=`<div class="modal" style="max-width:640px"><div class="modal-head"><h2>Informe para copiar</h2><button class="btn sm" data-x>Cerrar</button></div>
+  <div class="modal-body">
+    <p class="help">Resumen breve con solo los datos completados. Cópialo y pégalo en tu ficha del sistema de salud.</p>
+    <textarea id="reportText" class="txt" style="width:100%;min-height:320px;font-size:13px;line-height:1.5">${esc(txt)}</textarea>
+    <div style="display:flex;gap:8px;margin-top:12px;align-items:center">
+      <button class="btn" id="copyReport">Copiar todo</button>
+      <button class="btn ghost" data-x>Cerrar</button>
+      <span id="copyMsg" class="flag ok hidden">Copiado ✓</span>
+    </div>
+  </div></div>`;
+  document.body.appendChild(m);
+  m.addEventListener('click',e=>{if(e.target===m||e.target.hasAttribute('data-x'))m.remove();});
+  $('#copyReport',m).addEventListener('click',async()=>{
+    const ta=$('#reportText',m); ta.focus(); ta.select();
+    let ok=false;
+    try{ await navigator.clipboard.writeText(ta.value); ok=true; }
+    catch(e){ try{ ok=document.execCommand('copy'); }catch(_){} }
+    const msg=$('#copyMsg',m); msg.classList.remove('hidden');
+    msg.textContent = ok ? 'Copiado ✓' : 'Selecciona y usa Ctrl/Cmd+C';
+  });
+}
+
 function exportCSV(){
   const all=loadAll();if(!all.length){toast('No hay fichas para exportar');return;}
   const head=['Paciente','Fecha','VHI_total','VRQOL_total','F0_Hz','TMF_s','Jitter_pct','Shimmer_pct','HNR_dB'];
@@ -1420,6 +1515,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   $('#evoBtn').addEventListener('click',openEvo);
   $('#cloneBtn').addEventListener('click',cloneForPatient);
   $('#csvBtn').addEventListener('click',exportCSV);
+  $('#reportBtn').addEventListener('click',openReport);
   $('#importBtn').addEventListener('click',()=>$('#fileInput').click());
   $('#fileInput').addEventListener('change',e=>{if(e.target.files[0])importBackup(e.target.files[0]);e.target.value='';});
 
